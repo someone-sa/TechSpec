@@ -1,362 +1,576 @@
 
 import streamlit as st
 
-from inference_engine import load_knowledge_base, run_inference
-from scoring import calculate_all_scores
+from inference_engine import (
+    load_knowledge_base,
+    run_inference
+)
+
+from scoring import (
+    calculate_all_scores,
+    calculate_all_coverages
+)
+
 from explanation import generate_explanation
 
+from evidence_processor import (
+    create_student_profile,
+    process_answer
+)
 
-# ==========================================
+from adaptive_engine import (
+    load_questions,
+    select_next_question
+)
+
+
+# --------------------------------------------------
 # 1. Page Configuration
-# ==========================================
+# --------------------------------------------------
 
 st.set_page_config(
-    page_title="TechSpec",
-    page_icon="💻",
+    page_title="TechSpec | Technical Specialization Advisor",
+    page_icon="🎓",
     layout="wide"
 )
 
 
-# ==========================================
-# 2. Load Knowledge Base
-# ==========================================
+# --------------------------------------------------
+# 2. Load Data
+# --------------------------------------------------
 
 @st.cache_data
 def get_knowledge_base():
     return load_knowledge_base()
 
 
+@st.cache_data
+def get_questions_data():
+    return load_questions()
+
+
 knowledge_base = get_knowledge_base()
-
-properties = knowledge_base["properties"]
-specializations = knowledge_base["specializations"]
+questions_data = get_questions_data()
 
 
-# ==========================================
-# 3. Header
-# ==========================================
+# --------------------------------------------------
+# 3. Session Initialization
+# --------------------------------------------------
 
-st.title("💻 TechSpec")
+def initialize_session():
+    if "student_profile" not in st.session_state:
+        st.session_state.student_profile = (
+            create_student_profile()
+        )
 
-st.subheader(
-    "Technical Specialization Expert System"
-)
+    if "current_question_id" not in st.session_state:
+        st.session_state.current_question_id = None
 
-st.write(
-    "اكتشف التخصص التقني الأقرب إلى اهتماماتك "
-    "من خلال نظام خبير يعتمد على قواعد المعرفة والاستدلال."
-)
-
-st.divider()
+    if "completed" not in st.session_state:
+        st.session_state.completed = False
 
 
-# ==========================================
-# 4. Introduction
-# ==========================================
+def reset_questionnaire():
+    st.session_state.student_profile = (
+        create_student_profile()
+    )
 
-st.header("مرحبًا بك في TechSpec")
+    st.session_state.current_question_id = None
+    st.session_state.completed = False
 
-st.write(
-    """
-    يساعدك TechSpec على استكشاف التخصصات التقنية
-    المناسبة لاهتماماتك وميولك.
+    st.rerun()
 
-    أجب عن الأسئلة التالية بصدق، وسيقوم النظام
-    بتحليل إجاباتك ومقارنتها بثمانية تخصصات تقنية.
-    """
-)
 
-with st.expander("كيف يعمل النظام؟"):
-    st.write(
-        """
-        1. تحدد مستوى اهتمامك بكل خاصية تقنية.
-        2. تحدد مستوى نفورك من الخصائص نفسها.
-        3. يفحص النظام إجاباتك باستخدام قواعد الاستدلال.
-        4. يحسب درجة التوافق مع كل تخصص.
-        5. يعرض النتائج مع تفسير أسباب الترشيح.
-        """
+initialize_session()
+
+
+# --------------------------------------------------
+# 4. Question Helpers
+# --------------------------------------------------
+
+def get_question_by_id(question_id):
+    for question in questions_data["questions"]:
+        if question["id"] == question_id:
+            return question
+
+    return None
+
+
+def get_next_question():
+    return select_next_question(
+        questions_data,
+        st.session_state.student_profile,
+        knowledge_base
     )
 
 
-# ==========================================
-# 5. Questionnaire
-# ==========================================
+def initialize_current_question():
+    if st.session_state.completed:
+        return
+
+    if st.session_state.current_question_id is None:
+        question = get_next_question()
+
+        if question is None:
+            st.session_state.completed = True
+        else:
+            st.session_state.current_question_id = (
+                question["id"]
+            )
+
+
+# --------------------------------------------------
+# 5. Result Calculation
+# --------------------------------------------------
+
+def calculate_results():
+    profile = st.session_state.student_profile
+
+    scores = calculate_all_scores(
+        profile,
+        knowledge_base
+    )
+
+    coverages = calculate_all_coverages(
+        profile,
+        knowledge_base
+    )
+
+    inference_result = run_inference(
+        profile,
+        knowledge_base
+    )
+
+    explanations = {}
+
+    for code in list(scores.keys())[:3]:
+        explanations[code] = generate_explanation(
+            profile,
+            code,
+            knowledge_base,
+            inference_result["matched_rules"],
+            scores[code]
+        )
+
+    return {
+        "scores": scores,
+        "coverages": coverages,
+        "inference": inference_result,
+        "explanations": explanations
+    }
+
+
+# --------------------------------------------------
+# 6. Header
+# --------------------------------------------------
+
+st.title("🎓 TechSpec")
+
+st.subheader("Technical Specialization Expert System")
+
+st.markdown(
+    """
+    يساعدك TechSpec على استكشاف ميولك التقنية
+    وتحديد التخصصات الأقرب إلى اهتماماتك من خلال
+    استبيان تكيفي يتغير بناءً على إجاباتك.
+    """
+)
 
 st.divider()
 
-st.header("استبيان الاهتمامات التقنية")
 
-st.write(
-    "قيّم اهتمامك ونفورك من كل خاصية باستخدام "
-    "مقياس من 0 إلى 4."
-)
+# --------------------------------------------------
+# 7. Questionnaire Interface
+# --------------------------------------------------
 
-st.caption(
-    "0 = لا يوجد | 1 = منخفض جدًا | "
-    "2 = متوسط | 3 = مرتفع | 4 = مرتفع جدًا"
-)
+def show_questionnaire():
 
+    profile = st.session_state.student_profile
 
-student_profile = {}
+    total_answered = len(profile["responses"])
 
-with st.form("techspec_questionnaire"):
+    settings = questions_data["settings"]
 
-    for property_id, property_info in properties.items():
+    maximum = settings["maximum_questions"]
 
-        property_name = property_info["key"]
+    initialize_current_question()
 
-        display_name = property_info.get(
-            "name_ar",
-            property_info.get("name", property_name)
+    if st.session_state.completed:
+        return
+
+    question = get_question_by_id(
+        st.session_state.current_question_id
+    )
+
+    if question is None:
+        st.session_state.completed = True
+        st.rerun()
+        return
+
+    # Progress
+    st.progress(
+        min(total_answered / maximum, 1.0)
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.caption(
+            f"السؤال {total_answered + 1} من {maximum}"
         )
 
-        with st.expander(display_name):
+    with col2:
+        st.caption(
+            f"الحد الأدنى للإجابة: {settings['minimum_questions']}"
+        )
+
+    # Stage names
+    stage_names = {
+        "exploration": "الاستكشاف العام",
+        "deepening": "التعمق في الميول",
+        "validation": "التحقق من الميول",
+        "final_review": "المراجعة النهائية"
+    }
+
+    stage_name = stage_names.get(
+        question["stage"],
+        question["stage"]
+    )
+
+    st.markdown(f"**المرحلة: {stage_name}**")
+
+    st.markdown("### " + question["text"])
+
+    # Answer form
+    with st.form(
+        key=f"question_form_{question['id']}"
+    ):
+
+        option_ids = [
+            option["id"]
+            for option in question["options"]
+        ]
+
+        option_texts = {
+            option["id"]: option["text"]
+            for option in question["options"]
+        }
+
+        selected_option = st.radio(
+            "اختر الإجابة الأقرب إليك:",
+            options=option_ids,
+            format_func=lambda option_id: (
+                option_texts[option_id]
+            ),
+            index=None
+        )
+
+        submitted = st.form_submit_button(
+            "تأكيد الإجابة والانتقال للسؤال التالي",
+            type="primary",
+            use_container_width=True
+        )
+
+        if submitted:
+
+            if selected_option is None:
+                st.warning(
+                    "يرجى اختيار إجابة قبل المتابعة."
+                )
+
+            else:
+                process_answer(
+                    profile,
+                    question,
+                    selected_option
+                )
+
+                next_question = get_next_question()
+
+                if next_question is None:
+                    st.session_state.current_question_id = None
+                    st.session_state.completed = True
+
+                else:
+                    st.session_state.current_question_id = (
+                        next_question["id"]
+                    )
+
+                st.rerun()
+
+
+# --------------------------------------------------
+# 8. Results Interface
+# --------------------------------------------------
+
+def show_results():
+
+    profile = st.session_state.student_profile
+
+    results = calculate_results()
+
+    scores = results["scores"]
+    coverages = results["coverages"]
+
+    explanations = results["explanations"]
+
+    st.success("اكتمل الاستبيان بنجاح!")
+
+    st.title("📊 نتائج التحليل")
+
+    st.markdown(
+        f"عدد الأسئلة التي أجبت عنها: **{len(profile['responses'])}**"
+    )
+
+    st.divider()
+
+    # Best specialization
+    best_code = next(iter(scores))
+
+    best_info = knowledge_base["specializations"][
+        best_code
+    ]
+
+    best_explanation = explanations[best_code]
+
+    best_name = best_info.get(
+        "name_ar",
+        best_info["name"]
+    )
+
+    st.subheader("التخصص الأعلى توافقًا معك")
+
+    st.markdown(f"## {best_name}")
+
+    st.write(best_info["description"])
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "درجة التوافق",
+            f"{scores[best_code]}%"
+        )
+
+    with col2:
+        st.metric(
+            "تغطية الأدلة",
+            f"{coverages[best_code]}%"
+        )
+
+    st.caption(
+        "درجة التوافق تقيس مدى توافق الأدلة المسجلة مع التخصص. "
+        "أما تغطية الأدلة فتوضح مقدار المعلومات المتاحة "
+        "التي استند إليها التقييم."
+    )
+
+    st.divider()
+
+    # All specializations
+    st.subheader("ترتيب التخصصات")
+
+    for code, score in scores.items():
+
+        specialization = (
+            knowledge_base["specializations"][code]
+        )
+
+        name = specialization.get(
+            "name_ar",
+            specialization["name"]
+        )
+
+        coverage = coverages[code]
+
+        with st.expander(
+            f"{name} — {score}% توافق"
+        ):
 
             col1, col2 = st.columns(2)
 
             with col1:
-                interest = st.slider(
-                    "مستوى الاهتمام",
-                    min_value=0,
-                    max_value=4,
-                    value=0,
-                    key=f"interest_{property_name}"
+                st.metric(
+                    "التوافق",
+                    f"{score}%"
                 )
 
             with col2:
-                dislike = st.slider(
-                    "مستوى النفور",
-                    min_value=0,
-                    max_value=4,
-                    value=0,
-                    key=f"dislike_{property_name}"
+                st.metric(
+                    "تغطية الأدلة",
+                    f"{coverage}%"
                 )
 
-            if interest >= 3 and dislike >= 3:
-                st.warning(
-                    "لاحظنا وجود اهتمام ونفور مرتفعين "
-                    "للخاصية نفسها. راجع إجابتك إن لزم."
-                )
+            st.progress(score / 100)
 
-            student_profile[property_name] = {
-                "interest": interest,
-                "dislike": dislike
-            }
-
-    submitted = st.form_submit_button(
-        "تحليل إجاباتي",
-        use_container_width=True
-    )
-
-
-# ==========================================
-# 6. Analyze Student Profile
-# ==========================================
-
-if submitted:
-
-    has_answers = any(
-        value["interest"] > 0 or value["dislike"] > 0
-        for value in student_profile.values()
-    )
-
-    if not has_answers:
-
-        st.warning(
-            "يرجى الإجابة عن بعض الخصائص على الأقل "
-            "قبل تحليل النتائج."
-        )
-
-    else:
-
-        # Run inference engine
-        inference_results = run_inference(
-            student_profile,
-            knowledge_base
-        )
-
-        # Run scoring engine
-        scores = calculate_all_scores(
-            student_profile,
-            knowledge_base
-        )
-
-        st.session_state["student_profile"] = student_profile
-        st.session_state["inference_results"] = inference_results
-        st.session_state["scores"] = scores
-
-        st.success("تم تحليل إجاباتك بنجاح!")
-
-
-# ==========================================
-# 7. Display Results
-# ==========================================
-
-if "scores" in st.session_state:
+            st.caption(
+                specialization["description"]
+            )
 
     st.divider()
 
-    st.header("📊 نتائج التحليل")
+    # Explanation of top 3
+    st.subheader("لماذا ظهرت هذه التخصصات؟")
 
-    scores = st.session_state["scores"]
+    for code, explanation in explanations.items():
 
-    student_profile = st.session_state["student_profile"]
-
-    inference_results = st.session_state["inference_results"]
-
-    # Get the highest scoring specialization
-    best_specialization = next(iter(scores))
-
-    best_score = scores[best_specialization]
-
-    best_info = specializations[best_specialization]
-
-    st.subheader("التخصص الأعلى توافقًا معك")
-
-    col1, col2 = st.columns([2, 1])
-
-    with col1:
-        st.markdown(
-            f"### {best_info['name_ar']}"
+        specialization = (
+            knowledge_base["specializations"][code]
         )
 
-        st.write(best_info["description"])
-
-    with col2:
-        st.metric(
-            "درجة التوافق",
-            f"{best_score}%"
+        name = specialization.get(
+            "name_ar",
+            specialization["name"]
         )
-
-    st.divider()
-
-    # Display all scores
-    st.subheader("مقارنة التخصصات")
-
-    for specialization_code, score in scores.items():
-
-        specialization = specializations[
-            specialization_code
-        ]
-
-        name = specialization["name_ar"]
-
-        col1, col2 = st.columns([3, 1])
-
-        with col1:
-            st.write(f"**{name}**")
-            st.progress(int(round(score)))
-
-        with col2:
-            st.write(f"**{score}%**")
-
-    st.divider()
-
-    # Display inference results
-    st.subheader("أدلة الاستدلال")
-
-    matched_rules = inference_results["matched_rules"]
-
-    if matched_rules:
-
-        st.write(
-            "القواعد التي تحققت بناءً على إجاباتك:"
-        )
-
-        for rule in matched_rules:
-
-            specialization_name = specializations[
-                rule["specialization"]
-            ]["name_ar"]
-
-            with st.expander(
-                f"{rule['id']} – {specialization_name}"
-            ):
-
-                st.write(rule["explanation"])
-
-    else:
-
-        st.info(
-            "لم تتحقق شروط أي قاعدة استدلال في هذه الإجابات. "
-            "لا يزال النظام يستطيع عرض درجات التوافق "
-            "المحسوبة من نموذج الأوزان."
-        )
-
-    st.divider()
-
-    # Display explanation for top 3 specializations
-    st.subheader("لماذا رشحنا هذه التخصصات؟")
-
-    top_three = list(scores.items())[:3]
-
-    for specialization_code, score in top_three:
-
-        explanation = generate_explanation(
-            student_profile,
-            specialization_code,
-            knowledge_base,
-            matched_rules,
-            score
-        )
-
-        specialization = explanation["specialization"]
 
         with st.expander(
-            f"{specialization['name_ar']} – {score}%"
+            f"تفسير ترشيح {name}",
+            expanded=(code == best_code)
         ):
 
-            st.write(specialization["description"])
+            st.markdown("**العوامل الإيجابية:**")
 
-            st.markdown("**الخصائص الإيجابية:**")
+            positive = explanation["positive_factors"]
 
-            if explanation["positive_factors"]:
+            if positive:
 
-                for factor in explanation["positive_factors"]:
+                for factor in positive:
 
-                    st.write(
-                        f"- {factor['property']} "
-                        f"(الاهتمام: {factor['interest']}/4)"
-                    )
+                    if explanation["is_adaptive_profile"]:
+                        st.write(
+                            f"- {factor['property']}: "
+                            f"قوة الدليل {factor['evidence_strength']}/3 "
+                            f"(ظهر في {factor['evidence_count']} إجابة)"
+                        )
+
+                    else:
+                        st.write(
+                            f"- {factor['property']}: "
+                            f"الاهتمام {factor['interest']}/4"
+                        )
 
             else:
-
-                st.write("لا توجد خصائص إيجابية مرتفعة.")
-
-            st.markdown("**الخصائص التي يوجد منها نفور:**")
+                st.info(
+                    "لا توجد أدلة إيجابية كافية مسجلة لهذا التخصص."
+                )
 
             if explanation["negative_factors"]:
 
+                st.markdown("**العوامل السلبية:**")
+
                 for factor in explanation["negative_factors"]:
-
                     st.write(
-                        f"- {factor['property']} "
-                        f"(النفور: {factor['dislike']}/4)"
+                        f"- {factor['property']}: "
+                        f"درجة النفور {factor['dislike']}/4"
+                    )
+
+            # Rules
+            st.markdown("**قواعد الاستدلال المتحققة:**")
+
+            matched_rules = explanation["matched_rules"]
+
+            if matched_rules:
+
+                for rule in matched_rules:
+                    st.write(
+                        f"- {rule.get('description', rule['id'])}"
                     )
 
             else:
-
-                st.write("لا توجد خصائص ذات نفور مرتفع.")
-
-            st.markdown("**قواعد الاستدلال الداعمة:**")
-
-            if explanation["matched_rules"]:
-
-                for rule in explanation["matched_rules"]:
-                    st.write(
-                        f"- {rule['id']}: {rule['explanation']}"
-                    )
-
-            else:
-
-                st.write(
-                    "لم تتحقق قاعدة استدلال لهذا التخصص."
+                st.caption(
+                    "لم تتحقق قاعدة استدلال لهذا التخصص. "
+                    "قد يظل مرشحًا بناءً على التقييم الكمي للأدلة."
                 )
+
+    # Diagnostics
+    st.divider()
+
+    st.subheader("ملاحظات تشخيصية")
+
+    diagnostics = profile["diagnostics"]
+
+    if diagnostics:
+
+        for diagnostic_name, observations in diagnostics.items():
+
+            st.markdown(
+                f"**{diagnostic_name}**"
+            )
+
+            for observation in observations:
+                st.write(
+                    f"- السؤال {observation['question_id']}: "
+                    f"{observation['value']}"
+                )
+
+    else:
+        st.info(
+            "لم تُسجل ملاحظات تشخيصية إضافية."
+        )
 
     st.divider()
 
     st.caption(
-        "تنويه: درجات التوافق مؤشرات مبنية على "
-        "اهتماماتك وأوزان قاعدة المعرفة، "
-        "وليست احتمالات للنجاح أو ضمانًا للتميز في التخصص."
+        "هذه النتائج إرشادية لمساعدتك على استكشاف المجالات "
+        "التقنية المناسبة لميولك، وليست حكمًا نهائيًا "
+        "على قدراتك أو فرص نجاحك."
     )
+
+    if st.button(
+        "إعادة الاختبار",
+        type="primary",
+        use_container_width=True
+    ):
+        reset_questionnaire()
+
+
+# --------------------------------------------------
+# 9. Main Application
+# --------------------------------------------------
+
+if st.session_state.completed:
+
+    show_results()
+
+    profile = st.session_state.student_profile
+
+    with st.expander("Developer Debug: Questionnaire Evidence"):
+
+        st.write("### Selected Answers")
+
+        for response in profile["responses"]:
+            question = get_question_by_id(
+                response["question_id"]
+            )
+
+            option = next(
+                item for item in question["options"]
+                if item["id"] == response["selected_option"]
+            )
+
+            st.write({
+                "question": question["id"],
+                "stage": question["stage"],
+                "question_text": question["text"],
+                "selected_answer": option["text"],
+                "evidence": option.get("evidence", []),
+                "diagnostics": option.get("diagnostics", {})
+            })
+
+        st.write("### Aggregated Evidence")
+
+        st.json(profile["evidence"])
+
+else:
+
+    show_questionnaire()
+
+
+# --------------------------------------------------
+# 10. Footer
+# --------------------------------------------------
+
+st.divider()
+
+st.caption(
+    "TechSpec | Technical Specialization Expert System"
+)

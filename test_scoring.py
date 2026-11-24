@@ -1,8 +1,13 @@
 
 from scoring import (
+    get_property_value,
+    calculate_fit_score,
+    calculate_overall_score,
     calculate_specialization_score,
     calculate_specialization_coverage,
-    calculate_all_scores
+    calculate_all_scores,
+    calculate_all_fit_scores,
+    calculate_all_coverages
 )
 
 from inference_engine import (
@@ -15,7 +20,11 @@ from inference_engine import (
 
 knowledge_base = load_knowledge_base()
 
+
+# ==========================================
 # Test 1: Empty profile
+# ==========================================
+
 empty_profile = {
     "responses": [],
     "evidence": {},
@@ -27,10 +36,25 @@ scores = calculate_all_scores(
     knowledge_base
 )
 
+fit_scores = calculate_all_fit_scores(
+    empty_profile,
+    knowledge_base
+)
+
+coverages = calculate_all_coverages(
+    empty_profile,
+    knowledge_base
+)
+
 assert all(score == 0 for score in scores.values())
+assert all(score == 0 for score in fit_scores.values())
+assert all(coverage == 0 for coverage in coverages.values())
 
 
-# Test 2: Evidence is correctly interpreted
+# ==========================================
+# Test 2: Evidence interpretation
+# ==========================================
+
 profile = {
     "responses": [],
     "evidence": {
@@ -44,17 +68,38 @@ profile = {
     "diagnostics": {}
 }
 
-value = get_student_value(profile, "programming")
-assert value == 3
+value, maximum = get_property_value(
+    profile,
+    "programming"
+)
 
-# Programming has a positive weight in Software Engineering.
-se_score = calculate_specialization_score(
+assert value == 3
+assert maximum == 3
+
+assert get_student_value(
+    profile,
+    "programming"
+) == 3
+
+
+# ==========================================
+# Test 3: Fit Score
+# ==========================================
+
+fit_score = calculate_fit_score(
     profile,
     "SE",
     knowledge_base
 )
 
-assert se_score == 100
+assert fit_score == 100
+
+print("Software Engineering Fit Score:", fit_score)
+
+
+# ==========================================
+# Test 4: Coverage
+# ==========================================
 
 coverage = calculate_specialization_coverage(
     profile,
@@ -64,8 +109,41 @@ coverage = calculate_specialization_coverage(
 
 assert 0 < coverage < 100
 
+print("Software Engineering Coverage:", coverage)
 
-# Test 3: Unknown properties remain unknown
+
+# ==========================================
+# Test 5: Overall Score
+# ==========================================
+
+overall_score = calculate_overall_score(
+    profile,
+    "SE",
+    knowledge_base
+)
+
+expected_score = round(
+    fit_score * coverage / 100,
+    2
+)
+
+assert overall_score == expected_score
+assert overall_score < fit_score
+
+# Backward compatibility
+assert calculate_specialization_score(
+    profile,
+    "SE",
+    knowledge_base
+) == overall_score
+
+print("Software Engineering Overall Score:", overall_score)
+
+
+# ==========================================
+# Test 6: Unknown properties remain unknown
+# ==========================================
+
 assert get_student_value(
     empty_profile,
     "mathematics"
@@ -83,7 +161,10 @@ assert evaluate_condition(
 ) is False
 
 
-# Test 4: Real inference with empty evidence
+# ==========================================
+# Test 7: Inference with empty evidence
+# ==========================================
+
 inference_result = run_inference(
     empty_profile,
     knowledge_base
@@ -93,6 +174,33 @@ assert inference_result["matched_rules"] == []
 assert inference_result["recommended_specializations"] == []
 
 
-print("Scoring and Inference: All tests passed!")
-print("Software Engineering score:", se_score)
-print("Software Engineering coverage:", coverage)
+# ==========================================
+# Test 8: Ranking consistency
+# ==========================================
+
+all_scores = calculate_all_scores(
+    profile,
+    knowledge_base
+)
+
+assert list(all_scores.values()) == sorted(
+    all_scores.values(),
+    reverse=True
+)
+
+
+# ==========================================
+# Test 9: Score boundaries
+# ==========================================
+
+for score in all_scores.values():
+    assert 0 <= score <= 100
+
+for score in fit_scores.values():
+    assert 0 <= score <= 100
+
+for item in coverages.values():
+    assert 0 <= item <= 100
+
+
+print("\nScoring and Inference: All tests passed!")
