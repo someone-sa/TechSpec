@@ -4,47 +4,44 @@ from pathlib import Path
 
 
 def load_knowledge_base(file_path="knowledge_base.json"):
-    """
-    Load the knowledge base from a JSON file.
-    """
-
     path = Path(file_path)
 
     with path.open("r", encoding="utf-8") as file:
-        knowledge_base = json.load(file)
-
-    return knowledge_base
+        return json.load(file)
 
 
 def get_student_value(student_profile, property_name):
     """
-    Get the interest value of a student property.
+    Read a property from either the new evidence format
+    or the legacy interest profile.
 
-    Supports both formats:
-
-    Old format:
-        "programming": 4
-
-    New format:
-        "programming": {
-            "interest": 4,
-            "dislike": 0
-        }
+    Returns None if the property is unknown.
     """
 
-    value = student_profile.get(property_name, 0)
+    evidence = student_profile.get("evidence", {})
 
-    if isinstance(value, dict):
-        return value.get("interest", 0)
+    if property_name in evidence:
+        item = evidence[property_name]
+        count = item.get("count", 0)
 
-    return value
+        if count <= 0:
+            return None
+
+        return item["total_strength"] / count
+
+    if property_name in student_profile:
+        item = student_profile[property_name]
+
+        if isinstance(item, dict) and "interest" in item:
+            return item["interest"]
+
+        if isinstance(item, (int, float)):
+            return item
+
+    return None
 
 
 def evaluate_condition(condition, student_profile):
-    """
-    Evaluate one condition against the student's profile.
-    """
-
     property_name = condition["property"]
     operator = condition["operator"]
     required_value = condition["value"]
@@ -53,6 +50,10 @@ def evaluate_condition(condition, student_profile):
         student_profile,
         property_name
     )
+
+    # An unknown property cannot satisfy a rule condition.
+    if student_value is None:
+        return False
 
     if operator == ">=":
         return student_value >= required_value
@@ -76,10 +77,6 @@ def evaluate_condition(condition, student_profile):
 
 
 def evaluate_rule(rule, student_profile):
-    """
-    A rule is satisfied only if all its conditions are satisfied.
-    """
-
     conditions = rule["conditions"]
 
     return all(
@@ -89,14 +86,6 @@ def evaluate_rule(rule, student_profile):
 
 
 def run_inference(student_profile, knowledge_base=None):
-    """
-    Apply Forward Chaining to the student's profile.
-
-    Returns:
-        - matched_rules
-        - recommended_specializations
-    """
-
     if knowledge_base is None:
         knowledge_base = load_knowledge_base()
 
@@ -106,9 +95,7 @@ def run_inference(student_profile, knowledge_base=None):
     recommended_specializations = set()
 
     for rule in rules:
-
         if evaluate_rule(rule, student_profile):
-
             matched_rules.append(rule)
 
             recommended_specializations.add(

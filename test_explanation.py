@@ -1,80 +1,96 @@
 
-from inference_engine import load_knowledge_base, run_inference
-from scoring import calculate_all_scores
 from explanation import generate_explanation
+from scoring import calculate_specialization_score
+from inference_engine import load_knowledge_base
 
 
-# Load knowledge base
 knowledge_base = load_knowledge_base()
 
-
-# Example student profile
-student_profile = {
-    "mathematics": {"interest": 3, "dislike": 0},
-    "statistics": {"interest": 2, "dislike": 0},
-    "data_analysis": {"interest": 3, "dislike": 0},
-    "programming": {"interest": 4, "dislike": 0},
-    "algorithms": {"interest": 3, "dislike": 0},
-    "security": {"interest": 0, "dislike": 0},
-    "networking": {"interest": 0, "dislike": 0},
-    "ui_ux_design": {"interest": 0, "dislike": 0},
-    "application_development": {"interest": 0, "dislike": 0},
-    "infrastructure": {"interest": 0, "dislike": 0},
-    "technical_investigation": {"interest": 0, "dislike": 0},
-    "automation": {"interest": 0, "dislike": 0},
-    "intelligent_models": {"interest": 4, "dislike": 0},
-    "system_design": {"interest": 0, "dislike": 0},
-    "web_technologies": {"interest": 0, "dislike": 0},
-    "mobile_features": {"interest": 0, "dislike": 0}
+# Test 1: Adaptive evidence profile
+profile = {
+    "responses": [],
+    "evidence": {
+        "programming": {
+            "total_strength": 6,
+            "count": 2,
+            "max_strength": 3,
+            "observations": [
+                {"question_id": "G01", "strength": 3},
+                {"question_id": "S01", "strength": 3}
+            ]
+        },
+        "application_development": {
+            "total_strength": 2,
+            "count": 1,
+            "max_strength": 2,
+            "observations": [
+                {"question_id": "G03", "strength": 2}
+            ]
+        }
+    },
+    "diagnostics": {
+        "experience": [
+            {"question_id": "V01", "value": "beginner"}
+        ],
+        "fatigue": [
+            {"question_id": "V06", "value": "high"}
+        ]
+    }
 }
 
-
-# Run inference
-inference_results = run_inference(
-    student_profile,
+score = calculate_specialization_score(
+    profile,
+    "SE",
     knowledge_base
 )
 
-
-# Calculate scores
-scores = calculate_all_scores(
-    student_profile,
-    knowledge_base
-)
-
-
-# Get the highest-scoring specialization
-best_specialization = max(
-    scores,
-    key=scores.get
-)
-
-
-# Generate explanation
-explanation = generate_explanation(
-    student_profile,
-    best_specialization,
+result = generate_explanation(
+    profile,
+    "SE",
     knowledge_base,
-    inference_results["matched_rules"],
-    scores[best_specialization]
+    [],
+    score
+)
+
+assert result["score"] == score
+assert result["coverage"] > 0
+assert len(result["positive_factors"]) == 2
+assert result["negative_factors"] == []
+assert result["is_adaptive_profile"] is True
+assert "experience" in result["diagnostic_notes"]
+
+print("Adaptive explanation:", result)
+
+
+# Test 2: Unknown properties must not appear as evidence.
+assert all(
+    factor["property_key"] != "mathematics"
+    for factor in result["positive_factors"]
 )
 
 
-# Display explanation
-print("Specialization:", explanation["specialization"]["name"])
-print("Score:", explanation["score"], "%")
+# Test 3: Legacy profile compatibility
+legacy_profile = {
+    "programming": {
+        "interest": 4,
+        "dislike": 0
+    },
+    "application_development": {
+        "interest": 3,
+        "dislike": 0
+    }
+}
 
-print("\nMatched Rules:")
+legacy_result = generate_explanation(
+    legacy_profile,
+    "SE",
+    knowledge_base,
+    [],
+    90
+)
 
-for rule in explanation["matched_rules"]:
-    print(rule["id"], "-", rule["explanation"])
+assert legacy_result["is_adaptive_profile"] is False
+assert len(legacy_result["positive_factors"]) == 2
 
-print("\nPositive Factors:")
-
-for factor in explanation["positive_factors"]:
-    print(factor)
-
-print("\nNegative Factors:")
-
-for factor in explanation["negative_factors"]:
-    print(factor)
+print("Legacy explanation: Passed!")
+print("Explanation: All tests passed!")

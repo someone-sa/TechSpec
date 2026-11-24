@@ -1,44 +1,64 @@
 
+from inference_engine import (
+    load_knowledge_base,
+    get_student_value,
+    evaluate_condition,
+    run_inference
+)
 
-from inference_engine import run_inference, load_knowledge_base
 
-
-# Load the knowledge base
 knowledge_base = load_knowledge_base()
 
-
-# Example student profile
-student_profile = {
-    "mathematics": 0,
-    "statistics": 0,
-    "data_analysis": 0,
-    "programming": 2,
-    "algorithms": 0,
-    "security": 0,
-    "networking": 4,
-    "ui_ux_design": 0,
-    "application_development": 0,
-    "infrastructure": 4,
-    "technical_investigation": 3,
-    "automation": 0,
-    "intelligent_models": 0,
-    "system_design": 0,
-    "web_technologies": 0,
-    "mobile_features": 0
+profile = {
+    "responses": [],
+    "evidence": {
+        "programming": {
+            "total_strength": 9,
+            "count": 3,
+            "max_strength": 3,
+            "observations": []
+        }
+    },
+    "diagnostics": {}
 }
 
-# Run inference
-results = run_inference(student_profile, knowledge_base)
+# Known property
+assert get_student_value(profile, "programming") == 3
 
+# Unknown property
+assert get_student_value(profile, "mathematics") is None
 
-# Display results
-print("Matched Rules:")
+# Known property satisfies the condition
+assert evaluate_condition(
+    {
+        "property": "programming",
+        "operator": ">=",
+        "value": 2
+    },
+    profile
+)
 
-for rule in results["matched_rules"]:
-    print(rule["id"], "-", rule["specialization"])
+# Unknown property does not satisfy the condition
+assert not evaluate_condition(
+    {
+        "property": "mathematics",
+        "operator": ">=",
+        "value": 2
+    },
+    profile
+)
 
+result = run_inference(profile, knowledge_base)
 
-print("\nRecommended Specializations:")
+assert isinstance(result["matched_rules"], list)
+assert isinstance(
+    result["recommended_specializations"],
+    list
+)
 
-for specialization in results["recommended_specializations"]:
-    print(specialization)
+print("Inference Engine: All tests passed!")
+print("Matched rules:", len(result["matched_rules"]))
+print(
+    "Recommended specializations:",
+    result["recommended_specializations"]
+)

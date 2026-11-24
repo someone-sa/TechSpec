@@ -1,45 +1,98 @@
 
-from inference_engine import load_knowledge_base
-from scoring import calculate_all_scores
+from scoring import (
+    calculate_specialization_score,
+    calculate_specialization_coverage,
+    calculate_all_scores
+)
 
-
-# Load knowledge base
-knowledge_base = load_knowledge_base()
-
-
-# Example student profile
-student_profile = {
-    "mathematics": {"interest": 3, "dislike": 0},
-    "statistics": {"interest": 2, "dislike": 0},
-    "data_analysis": {"interest": 3, "dislike": 0},
-    "programming": {"interest": 4, "dislike": 0},
-    "algorithms": {"interest": 3, "dislike": 0},
-    "security": {"interest": 0, "dislike": 0},
-    "networking": {"interest": 0, "dislike": 0},
-    "ui_ux_design": {"interest": 0, "dislike": 0},
-    "application_development": {"interest": 0, "dislike": 0},
-    "infrastructure": {"interest": 0, "dislike": 0},
-    "technical_investigation": {"interest": 0, "dislike": 0},
-    "automation": {"interest": 0, "dislike": 0},
-    "intelligent_models": {"interest": 4, "dislike": 0},
-    "system_design": {"interest": 0, "dislike": 0},
-    "web_technologies": {"interest": 0, "dislike": 0},
-    "mobile_features": {"interest": 0, "dislike": 0}
-}
-
-
-# Calculate scores
-scores = calculate_all_scores(
-    student_profile,
-    knowledge_base
+from inference_engine import (
+    load_knowledge_base,
+    get_student_value,
+    evaluate_condition,
+    run_inference
 )
 
 
-# Display results
-print("Specialization Compatibility Scores:")
-print("-------------------------------------")
+knowledge_base = load_knowledge_base()
 
-for specialization, score in scores.items():
-    name = knowledge_base["specializations"][specialization]["name"]
+# Test 1: Empty profile
+empty_profile = {
+    "responses": [],
+    "evidence": {},
+    "diagnostics": {}
+}
 
-    print(f"{name}: {score}%")
+scores = calculate_all_scores(
+    empty_profile,
+    knowledge_base
+)
+
+assert all(score == 0 for score in scores.values())
+
+
+# Test 2: Evidence is correctly interpreted
+profile = {
+    "responses": [],
+    "evidence": {
+        "programming": {
+            "total_strength": 6,
+            "count": 2,
+            "max_strength": 3,
+            "observations": []
+        }
+    },
+    "diagnostics": {}
+}
+
+value = get_student_value(profile, "programming")
+assert value == 3
+
+# Programming has a positive weight in Software Engineering.
+se_score = calculate_specialization_score(
+    profile,
+    "SE",
+    knowledge_base
+)
+
+assert se_score == 100
+
+coverage = calculate_specialization_coverage(
+    profile,
+    "SE",
+    knowledge_base
+)
+
+assert 0 < coverage < 100
+
+
+# Test 3: Unknown properties remain unknown
+assert get_student_value(
+    empty_profile,
+    "mathematics"
+) is None
+
+condition = {
+    "property": "mathematics",
+    "operator": ">=",
+    "value": 2
+}
+
+assert evaluate_condition(
+    condition,
+    empty_profile
+) is False
+
+
+# Test 4: Real inference with empty evidence
+inference_result = run_inference(
+    empty_profile,
+    knowledge_base
+)
+
+assert inference_result["matched_rules"] == []
+assert inference_result["recommended_specializations"] == []
+
+
+print("Scoring and Inference: All tests passed!")
+print("Software Engineering score:", se_score)
+print("Software Engineering coverage:", coverage)
