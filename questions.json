@@ -1,0 +1,3888 @@
+{
+    "settings": {
+        "minimum_questions": 15,
+        "target_questions": 20,
+        "maximum_questions": 20,
+        "allow_skip": false,
+        "allow_multiple_answers": false
+    },
+    "stages": {
+        "exploration": {
+            "name": "General Exploration",
+            "target_count": 6
+        },
+        "deepening": {
+            "name": "Specialization Deepening",
+            "target_count": 8
+        },
+        "validation": {
+            "name": "Interest Validation",
+            "target_count": 4
+        },
+        "final_review": {
+            "name": "Final Review",
+            "target_count": 2
+        }
+    },
+    "paths": {
+        "software": {
+            "name": "Software Development"
+        },
+        "data": {
+            "name": "Data and Intelligent Systems"
+        },
+        "infrastructure": {
+            "name": "Infrastructure and Networking"
+        },
+        "security": {
+            "name": "Security and Technical Investigation"
+        },
+        "design": {
+            "name": "Design and User Experience"
+        }
+    },
+    "questions": [
+        {
+            "id": "G01",
+            "stage": "exploration",
+            "text": "تخيل أنك انضممت إلى فريق لديه فكرة لمشروع تقني، ولم يحدد بعد طريقة تنفيذها. أي مهمة تفضل أن تبدأ بها؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "التفكير في كيفية بناء الوظائف وتنفيذها برمجيًا",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "دراسة المعلومات المتاحة واكتشاف ما يمكن الاستفادة منه",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تصور مكونات النظام وكيفية ارتباطها ببعضها",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "مراجعة المخاطر والمشكلات التي قد تواجه المشروع",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "programming",
+                    "application_development",
+                    "data_analysis",
+                    "statistics",
+                    "system_design",
+                    "algorithms",
+                    "technical_investigation",
+                    "security"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "G02",
+            "stage": "exploration",
+            "text": "أجريت تجربة تقنية عدة مرات، لكن النتائج لم تكن متطابقة. ما الإجراء الذي تختاره لفهم ما يحدث؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تغيير عامل واحد في كل مرة وملاحظة تأثيره",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "مقارنة النتائج بالأرقام والبحث عن الأنماط والاختلافات",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تتبع خطوات المعالجة لمعرفة أين حدث الاختلاف",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "فحص البيئة والإعدادات والأجهزة التي نُفذت عليها التجربة",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        },
+                        {
+                            "property": "networking",
+                            "strength": 1
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "technical_investigation",
+                    "algorithms",
+                    "data_analysis",
+                    "statistics",
+                    "programming",
+                    "infrastructure",
+                    "networking"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "G03",
+            "stage": "exploration",
+            "text": "أمامك فرصة للمشاركة في ورشة تقنية تطبيقية. أي نشاط يجذب انتباهك أكثر؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "إنشاء صفحة ويب تفاعلية تحتوي على وظائف مختلفة",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "إنشاء نموذج يتعلم من أمثلة ويستخدمها في اتخاذ قرارات",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "إعداد أجهزة وخدمات مختلفة لتعمل وتتواصل مع بعضها",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "أتمتة مجموعة من المهام لتعمل تلقائيًا بدل تنفيذها يدويًا",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "web_technologies",
+                    "programming",
+                    "ui_ux_design",
+                    "intelligent_models",
+                    "algorithms",
+                    "networking",
+                    "infrastructure",
+                    "system_design",
+                    "automation"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "G04",
+            "stage": "exploration",
+            "text": "تريد تحسين خدمة رقمية يستخدمها عدد كبير من الأشخاص. أي جانب تفضل العمل عليه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحسين طريقة تفاعل المستخدمين مع الخدمة وسهولة استخدامها",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تحليل بيانات الاستخدام لفهم سلوك المستخدمين",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تحسين الموارد والأداء حتى تتحمل الخدمة عددًا أكبر من المستخدمين",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تعزيز حماية معلومات المستخدمين وتقليل المخاطر",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "ui_ux_design",
+                    "application_development",
+                    "data_analysis",
+                    "statistics",
+                    "infrastructure",
+                    "system_design",
+                    "automation",
+                    "security",
+                    "technical_investigation"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "G05",
+            "stage": "exploration",
+            "text": "تواجه مشكلة في نظام يتكون من عدة مكونات تعمل معًا. أي جانب تفضل فحصه أولًا؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "كيفية ارتباط المكونات البرمجية وتبادل البيانات بينها",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "الخوارزميات والمنطق الذي تتحكم به المكونات",
+                    "evidence": [
+                        {
+                            "property": "algorithms",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "الاتصالات بين الأجهزة والخدمات المختلفة",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "إعدادات التشغيل والنشر والبيئة التي يعمل فيها النظام",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 1
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "programming",
+                    "system_design",
+                    "algorithms",
+                    "networking",
+                    "infrastructure",
+                    "automation"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "infrastructure",
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "G06",
+            "stage": "exploration",
+            "text": "أي نوع من التحديات التقنية تجد نفسك أكثر رغبة في استكشافه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "بناء نموذج رياضي أو منطقي لحل مشكلة معقدة",
+                    "evidence": [
+                        {
+                            "property": "mathematics",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "اكتشاف أنماط وعلاقات مخفية داخل مجموعة من المعلومات",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "اكتشاف نقاط الضعف المحتملة وكيف يمكن استغلالها",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "البحث عن الأسباب الخفية وراء سلوك غير متوقع للنظام",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 1
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "mathematics",
+                    "algorithms",
+                    "data_analysis",
+                    "statistics",
+                    "security",
+                    "technical_investigation",
+                    "system_design",
+                    "programming"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "G07",
+            "stage": "exploration",
+            "text": "طُلب منك تطوير طريقة عمل مؤسسة لتصبح أكثر كفاءة. أي مهمة تختار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تصميم واجهة تسهل على الموظفين تنفيذ أعمالهم",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "أتمتة الخطوات المتكررة وتقليل العمل اليدوي",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تنظيم الخدمات والموارد التقنية التي تعتمد عليها المؤسسة",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "مراقبة الأنظمة واكتشاف الأعطال والمشكلات قبل تفاقمها",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        },
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "ui_ux_design",
+                    "application_development",
+                    "automation",
+                    "programming",
+                    "infrastructure",
+                    "system_design",
+                    "technical_investigation",
+                    "networking"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "G08",
+            "stage": "exploration",
+            "text": "عندما تتعلم تقنية جديدة، أي نوع من التجارب تفضل البدء به؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "بناء مشروع برمجي صغير باستخدام التقنية",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تجربة خوارزميات مختلفة ومقارنة كفاءتها",
+                    "evidence": [
+                        {
+                            "property": "algorithms",
+                            "strength": 3
+                        },
+                        {
+                            "property": "mathematics",
+                            "strength": 1
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "استخدام بيانات تجريبية لفهم النتائج التي يمكن الوصول إليها",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "ربط التقنية بخدمة أو جهاز آخر ومراقبة طريقة عملهما معًا",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "target_properties": [
+                    "programming",
+                    "application_development",
+                    "algorithms",
+                    "mathematics",
+                    "technical_investigation",
+                    "data_analysis",
+                    "statistics",
+                    "networking",
+                    "infrastructure",
+                    "system_design"
+                ],
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "S01",
+            "stage": "deepening",
+            "text": "عند بناء تطبيق جديد، أي جزء من العمل تفضل التركيز عليه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تصميم بنية التطبيق وتقسيمه إلى مكونات",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تنفيذ الوظائف البرمجية والتأكد من عملها",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "بناء الصفحات والعناصر التي يتفاعل معها المستخدم",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تطوير تجربة التطبيق على الهاتف وخصائصه",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S02",
+            "stage": "deepening",
+            "text": "إذا كان التطبيق يعمل جيدًا على جهاز لكنه لا يعمل بالطريقة نفسها على جهاز آخر، ماذا تفضل أن تفعل؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحليل اختلاف البيئات والأجهزة وأسباب المشكلة",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "مراجعة الشيفرة البرمجية وتعديل الأجزاء المتأثرة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "فحص اختلاف واجهات العرض وأحجام الشاشات",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "اختبار التوافق بين المتصفح وتقنيات الويب",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S03",
+            "stage": "deepening",
+            "text": "أردت إضافة ميزة جديدة إلى تطبيق موجود. أي جانب يجذبك أكثر؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "فهم طريقة عمل النظام وتحديد مكان إضافة الميزة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "كتابة المنطق البرمجي الذي ينفذ الميزة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تصميم طريقة تفاعل المستخدم مع الميزة",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تكييف الميزة لتعمل بصورة مناسبة على الهاتف",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S04",
+            "stage": "deepening",
+            "text": "تتكرر مشكلة في أحد التطبيقات بعد كل تحديث. ما العمل الذي تفضله؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تتبع التغييرات البرمجية وتحديد سبب الخلل",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "مراجعة تصميم النظام لمنع تكرار المشكلة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "اختبار الصفحات وسلوكها في المتصفحات المختلفة",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "اختبار التطبيق على أجهزة وأنظمة تشغيل مختلفة",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S05",
+            "stage": "deepening",
+            "text": "إذا كان لديك وقت لبناء مشروع تقني قصير، أي فكرة تختار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "نظام متكامل يتكون من وحدات مترابطة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "موقع يقدم خدمة تفاعلية عبر المتصفح",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تطبيق هاتف يقدم خدمة يومية",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "أداة برمجية تنفذ مهمة محددة بكفاءة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S06",
+            "stage": "deepening",
+            "text": "أثناء تنفيذ مشروع برمجي، أي تحدٍّ تفضل التعامل معه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تنظيم المكونات والعلاقات بينها",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "حل مشكلة منطقية في الخوارزمية",
+                    "evidence": [
+                        {
+                            "property": "algorithms",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تحسين سهولة الاستخدام وتدفق التفاعل",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "ضمان عمل التطبيق على أجهزة مختلفة",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S07",
+            "stage": "deepening",
+            "text": "عندما تختار تقنية لمشروع جديد، ما العامل الذي تهتم به أكثر؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "مدى ملاءمتها لبناء نظام قابل للتوسع والصيانة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "قدرتها على تنفيذ الوظائف والخوارزميات المطلوبة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "دعمها لتقنيات المتصفح والواجهات",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "دعمها لخصائص الأجهزة والهواتف",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "S08",
+            "stage": "deepening",
+            "text": "بعد إطلاق تطبيق ناجح، أي عمل تفضل الاستمرار فيه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "إعادة تنظيم الشيفرة وتحسين بنية النظام",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "إضافة صفحات وخدمات ويب جديدة",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "إضافة خصائص وتجارب جديدة لمستخدمي الهاتف",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تحسين الكفاءة وإصلاح المشكلات البرمجية",
+                    "evidence": [
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "design"
+                ]
+            }
+        },
+        {
+            "id": "D01",
+            "stage": "deepening",
+            "text": "أمامك مجموعة بيانات كبيرة عن استخدام خدمة إلكترونية. ما الذي تفضل فعله؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "استخراج الأنماط والعلاقات بين البيانات",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "بناء نموذج يتوقع سلوك المستخدمين",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "mathematics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تنظيف البيانات وتجهيزها للتحليل",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "دراسة موثوقية البيانات ومصادرها",
+                    "evidence": [
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D02",
+            "stage": "deepening",
+            "text": "إذا طُلب منك توقع عدد المستخدمين في الشهر القادم، ما النهج الأقرب إليك؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحليل البيانات السابقة واكتشاف الاتجاهات",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تجربة نماذج تنبؤية ومقارنة أدائها",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "فهم العوامل الرياضية التي تؤثر في التوقع",
+                    "evidence": [
+                        {
+                            "property": "mathematics",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "بناء أداة تجمع البيانات وتحدث التوقع تلقائيًا",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D03",
+            "stage": "deepening",
+            "text": "بنيت نموذجًا ذكيًا لكنه لا يعطي نتائج جيدة. ما الذي تفضل فحصه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "جودة البيانات وتوزيعها",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "طريقة تعلم النموذج وإعداداته",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "mathematics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "الخوارزمية المستخدمة وكفاءتها",
+                    "evidence": [
+                        {
+                            "property": "algorithms",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "طريقة الاختبار ومصداقية النتائج",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D04",
+            "stage": "deepening",
+            "text": "ظهرت نتيجة غير متوقعة في تقرير تحليلي. ما أول ما تود معرفته؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "ما النمط الذي أدى إلى هذه النتيجة؟",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "هل توجد علاقة رياضية تفسر النتيجة؟",
+                    "evidence": [
+                        {
+                            "property": "mathematics",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "هل يمكن لنموذج ذكي تفسير هذا السلوك؟",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "data_analysis",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "هل توجد مشكلة في معالجة البيانات؟",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D05",
+            "stage": "deepening",
+            "text": "أي مهمة تبدو أكثر جذبًا لك في مشروع يتعامل مع الصور؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحليل خصائص الصور واستخراج المعلومات منها",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تطوير نموذج يتعرف على محتوى الصور",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "فهم العمليات الرياضية وراء معالجة الصور",
+                    "evidence": [
+                        {
+                            "property": "mathematics",
+                            "strength": 3
+                        },
+                        {
+                            "property": "algorithms",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "بناء تطبيق يستخدم نتائج التعرف على الصور",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D06",
+            "stage": "deepening",
+            "text": "إذا واجهت مشكلة في تفسير مجموعة أرقام، ما الذي تفضل القيام به؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "حساب المقاييس الإحصائية ومقارنة التوزيعات",
+                    "evidence": [
+                        {
+                            "property": "statistics",
+                            "strength": 3
+                        },
+                        {
+                            "property": "data_analysis",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "البحث عن علاقات رياضية بين المتغيرات",
+                    "evidence": [
+                        {
+                            "property": "mathematics",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تصوير البيانات واكتشاف الأنماط بصريًا",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "كتابة برنامج يساعد على معالجة الأرقام",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D07",
+            "stage": "deepening",
+            "text": "تريد تحسين نظام يتوقع الطلب على منتج. أي جانب تختار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحسين البيانات التي يعتمد عليها النظام",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تجربة نماذج تعلم مختلفة",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تحسين الخوارزمية المستخدمة في التوقع",
+                    "evidence": [
+                        {
+                            "property": "algorithms",
+                            "strength": 3
+                        },
+                        {
+                            "property": "mathematics",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "أتمتة تحديث البيانات وإعادة تشغيل التوقع",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "D08",
+            "stage": "deepening",
+            "text": "اكتشفت أن مؤسسة تمتلك بيانات كثيرة لكنها لا تستفيد منها. ما الذي تود فعله؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحليل البيانات لاستخراج معلومات مفيدة",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تطوير نماذج تكشف أنماطًا أو تتنبأ بنتائج",
+                    "evidence": [
+                        {
+                            "property": "intelligent_models",
+                            "strength": 3
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "دراسة الخصائص الرياضية والإحصائية للبيانات",
+                    "evidence": [
+                        {
+                            "property": "mathematics",
+                            "strength": 2
+                        },
+                        {
+                            "property": "statistics",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "بناء أدوات لمعالجة البيانات بصورة آلية",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "I01",
+            "stage": "deepening",
+            "text": "توقفت خدمة إلكترونية عن العمل بسبب مشكلة في البيئة التي تستضيفها. ما الذي تفضل فحصه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "اتصال الأجهزة والخوادم ببعضها",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "موارد الخادم والذاكرة والمعالجة",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "إعدادات النشر وتشغيل الخدمات",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تصميم النظام وتوزيع مكوناته",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I02",
+            "stage": "deepening",
+            "text": "ارتفع عدد مستخدمي خدمة إلكترونية بصورة كبيرة. أي تحدٍّ يثير اهتمامك؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "توزيع الطلبات على عدة خوادم",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تحسين الاتصال وسرعة نقل البيانات",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "أتمتة إنشاء الموارد وإدارتها",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "مراجعة حماية البنية والخدمات",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 2
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I03",
+            "stage": "deepening",
+            "text": "إذا طُلب منك إعداد بيئة تقنية لمشروع جديد، أي جزء تفضل تنفيذه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "إعداد الشبكة والاتصالات بين الأجهزة",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "إعداد الخوادم وأنظمة التشغيل والموارد",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "بناء بيئة سحابية قابلة للتوسع",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "إنشاء إجراءات تلقائية للنشر والتشغيل",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I04",
+            "stage": "deepening",
+            "text": "لاحظت بطئًا في نقل البيانات بين موقعين. ما الذي تفضل دراسته؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "مسارات الاتصال وأداء الشبكة",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "قدرات الأجهزة والخوادم المستخدمة",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "طريقة تصميم النظام وتوزيع الخدمات",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "أدوات مراقبة الأداء وجمع القياسات",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 2
+                        },
+                        {
+                            "property": "data_analysis",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I05",
+            "stage": "deepening",
+            "text": "أمامك خياران لتشغيل نظام جديد. أي عامل تود تحليله أكثر؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تصميم الشبكة والاتصال بين المكونات",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "اختيار الموارد والبنية المناسبة للتشغيل",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "إمكانية زيادة الموارد عند ارتفاع الطلب",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "سهولة إدارة التشغيل والنشر آليًا",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I06",
+            "stage": "deepening",
+            "text": "في بيئة تتكون من خدمات موزعة على عدة خوادم، حدث خلل. ما الذي تفضل تتبعه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "الاتصال بين الخدمات ومسارات البيانات",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "توزيع الموارد وحالة الخوادم",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "اعتماد المكونات بعضها على بعض",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "السجلات والتنبيهات التي تكشف سبب المشكلة",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I07",
+            "stage": "deepening",
+            "text": "أي تجربة عملية تفضل تنفيذها لتعلم مجال البنية التحتية؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "بناء شبكة صغيرة وربط أجهزتها",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "إعداد خادم وتشغيل خدمات عليه",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "إنشاء بيئة سحابية ونشر تطبيق فيها",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "أتمتة إعداد الخوادم ومراقبتها",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "I08",
+            "stage": "deepening",
+            "text": "إذا أصبحت مسؤولًا عن تحسين بنية تقنية قائمة، ما الذي ستبدأ به؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحليل الشبكة وتحسين الاتصال",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تحسين موارد الخوادم والتخزين",
+                    "evidence": [
+                        {
+                            "property": "infrastructure",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "إعادة تصميم البنية لتكون أكثر مرونة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "أتمتة الصيانة والمراقبة",
+                    "evidence": [
+                        {
+                            "property": "automation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "infrastructure"
+                ]
+            }
+        },
+        {
+            "id": "C01",
+            "stage": "deepening",
+            "text": "لاحظت نشاطًا غير معتاد في نظام تستخدمه مؤسسة. ما الذي تفضل فعله؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحليل السجلات لمعرفة مصدر النشاط",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "فحص احتمالات الاختراق ونقاط الضعف",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تتبع الاتصال بين الأجهزة والخدمات",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "مراجعة طريقة تصميم النظام وصلاحياته",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C02",
+            "stage": "deepening",
+            "text": "طُلب منك تقييم نظام جديد قبل السماح باستخدامه. ما المهمة الأقرب لاهتمامك؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "اختبار نقاط الضعف المحتملة ضمن تصريح واضح",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "فحص سلوك النظام والتأكد من سلامة وظائفه",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "مراجعة تصميم النظام والصلاحيات",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تحليل الاتصالات والخدمات التي يعتمد عليها",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C03",
+            "stage": "deepening",
+            "text": "وقعت حادثة أمنية في مؤسسة. أي جانب تفضل العمل عليه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحديد ما حدث وكيف بدأ الحادث",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "احتواء الخطر وتقليل أثره",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تحليل السجلات والأدلة الرقمية",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "مراجعة البنية لتجنب تكرار الحادث",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C04",
+            "stage": "deepening",
+            "text": "إذا كنت تعمل على حماية معلومات مؤسسة، ما الذي تفضل التركيز عليه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحديد المخاطر ونقاط الضعف",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تصميم ضوابط الحماية والصلاحيات",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "مراقبة الأنشطة واكتشاف السلوك غير المعتاد",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "security",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "حماية الاتصالات بين الأجهزة والخدمات",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C05",
+            "stage": "deepening",
+            "text": "أثناء اختبار نظام بإذن من مالكه، اكتشفت نقطة ضعف. ما الذي يهمك أكثر؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "فهم سبب وجود نقطة الضعف",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تقييم أثرها والمخاطر الناتجة عنها",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "اختبار مدى إمكانية استغلالها ضمن نطاق التصريح",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "اقتراح تعديل في تصميم النظام لمعالجتها",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C06",
+            "stage": "deepening",
+            "text": "تتكرر مشكلة أمنية رغم إصلاحها أكثر من مرة. ما الذي تفضل دراسته؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "الأسباب الجذرية التي تؤدي إلى تكرارها",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "السياسات والإجراءات الأمنية المتبعة",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "الخلل البرمجي الذي يسمح بظهورها",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "البنية والاتصالات التي تتأثر بالمشكلة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C07",
+            "stage": "deepening",
+            "text": "أي مشروع عملي يبدو أكثر جذبًا لك؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "إنشاء نظام لمراقبة الأحداث والتنبيهات الأمنية",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        },
+                        {
+                            "property": "automation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تحليل سجلات رقمية واستخراج تسلسل الأحداث",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        },
+                        {
+                            "property": "data_analysis",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "فحص تطبيق بحثًا عن ثغرات ضمن بيئة تدريبية",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "اختبار إعدادات شبكة وخدمات للتأكد من سلامتها",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "C08",
+            "stage": "deepening",
+            "text": "قرأت تقريرًا تقنيًا عن حادث أمني معقد. أي جزء ستبحث عنه أولًا؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تسلسل الأحداث والأدلة التي تم جمعها",
+                    "evidence": [
+                        {
+                            "property": "technical_investigation",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "نوع الثغرات والمخاطر الأمنية",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "الأنظمة والشبكات التي تأثرت",
+                    "evidence": [
+                        {
+                            "property": "networking",
+                            "strength": 2
+                        },
+                        {
+                            "property": "infrastructure",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "الإجراءات التي تمنع تكرار الحادث",
+                    "evidence": [
+                        {
+                            "property": "security",
+                            "strength": 2
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "security"
+                ]
+            }
+        },
+        {
+            "id": "U01",
+            "stage": "deepening",
+            "text": "استخدمت تطبيقًا يصعب فهم طريقة التعامل معه. ما الذي تود تحسينه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "ترتيب العناصر وطريقة عرض المعلومات",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تدفق الخطوات التي يمر بها المستخدم",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        },
+                        {
+                            "property": "system_design",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تنفيذ التعديلات البرمجية المطلوبة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "توافق الواجهة مع مختلف الشاشات",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 2
+                        },
+                        {
+                            "property": "mobile_features",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software"
+                ]
+            }
+        },
+        {
+            "id": "U02",
+            "stage": "deepening",
+            "text": "طُلب منك تصميم خدمة رقمية جديدة. أي مرحلة تفضل البدء بها؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "فهم احتياجات المستخدمين ومشكلاتهم",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "رسم شكل الواجهة وتوزيع العناصر",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تحديد الوظائف والمكونات التي تحتاجها الخدمة",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تنفيذ نموذج أولي قابل للتجربة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software"
+                ]
+            }
+        },
+        {
+            "id": "U03",
+            "stage": "deepening",
+            "text": "حصلت على آراء متناقضة من مستخدمي تطبيق. ما الذي تفضل فعله؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "دراسة احتياجات المستخدمين وسياق استخدامهم",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "مقارنة الآراء والبحث عن أنماط متكررة",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 2
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تجربة أكثر من تصميم لمعرفة الأنسب",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تحليل القيود التقنية قبل اختيار التعديل",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 1
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software",
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "U04",
+            "stage": "deepening",
+            "text": "إذا طُلب منك تطوير واجهة تطبيق، ما الجانب الذي تفضل العمل عليه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "الألوان والخطوط وترتيب العناصر",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "التفاعل والاستجابة عند استخدام الواجهة",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تنفيذ الواجهة باستخدام تقنيات الويب",
+                    "evidence": [
+                        {
+                            "property": "web_technologies",
+                            "strength": 3
+                        },
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تكييف الواجهة مع خصائص الهاتف",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 3
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software"
+                ]
+            }
+        },
+        {
+            "id": "U05",
+            "stage": "deepening",
+            "text": "أثناء تجربة منتج رقمي، ما الذي تلاحظه بصورة أكبر؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "مدى سهولة فهم الخطوات",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "مدى وضوح المعلومات المعروضة",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "data_analysis",
+                            "strength": 1
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "سرعة الاستجابة وصحة الوظائف",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "مدى توافق المنتج مع الجهاز المستخدم",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 2
+                        },
+                        {
+                            "property": "web_technologies",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software"
+                ]
+            }
+        },
+        {
+            "id": "U06",
+            "stage": "deepening",
+            "text": "أردت التأكد من أن تصميمًا جديدًا مناسب للمستخدمين. ما التجربة التي تفضلها؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "مراقبة مستخدمين أثناء تنفيذ مهام محددة",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "مقارنة نتائج استخدام تصميمين مختلفين",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 2
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "اختبار الوظائف والتفاعلات برمجيًا",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "technical_investigation",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تحليل أداء الواجهة على أجهزة مختلفة",
+                    "evidence": [
+                        {
+                            "property": "mobile_features",
+                            "strength": 2
+                        },
+                        {
+                            "property": "web_technologies",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software",
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "U07",
+            "stage": "deepening",
+            "text": "إذا أردت تعلم مجال تصميم تجربة المستخدم، أي نشاط تختار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "دراسة سلوك المستخدم واحتياجاته",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "رسم نماذج أولية للواجهات",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تحويل التصميم إلى واجهة تعمل فعليًا",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 2
+                        },
+                        {
+                            "property": "web_technologies",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تحليل نتائج تجارب الاستخدام",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 2
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software"
+                ]
+            }
+        },
+        {
+            "id": "U08",
+            "stage": "deepening",
+            "text": "أمامك منتج رقمي غير مكتمل. أي مساهمة تفضل تقديمها؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تحسين تجربة المستخدم وتسهيل استخدام المنتج",
+                    "evidence": [
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "B",
+                    "text": "تحديد الوظائف والمكونات التي يجب إضافتها",
+                    "evidence": [
+                        {
+                            "property": "system_design",
+                            "strength": 2
+                        },
+                        {
+                            "property": "application_development",
+                            "strength": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "C",
+                    "text": "تنفيذ الوظائف البرمجية الناقصة",
+                    "evidence": [
+                        {
+                            "property": "programming",
+                            "strength": 3
+                        }
+                    ]
+                },
+                {
+                    "id": "D",
+                    "text": "تحليل ملاحظات المستخدمين لتحديد الأولويات",
+                    "evidence": [
+                        {
+                            "property": "data_analysis",
+                            "strength": 2
+                        },
+                        {
+                            "property": "ui_ux_design",
+                            "strength": 2
+                        }
+                    ]
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "design",
+                    "software",
+                    "data"
+                ]
+            }
+        },
+        {
+            "id": "V01",
+            "stage": "validation",
+            "text": "عندما تواجه نشاطًا تقنيًا لم تجربه من قبل، كيف تتعامل معه غالبًا؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "أبحث عن فرصة لتجربته بنفسي",
+                    "diagnostics": {
+                        "experience": "unknown"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "أتعرف على أساسياته أولًا ثم أجربه",
+                    "diagnostics": {
+                        "experience": "low"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "أفضل مشاهدة تجربة عملية قبل المشاركة",
+                    "diagnostics": {
+                        "experience": "none"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "لا أستطيع الحكم قبل معرفة تفاصيل النشاط",
+                    "diagnostics": {
+                        "experience": "unknown"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "experience"
+        },
+        {
+            "id": "V02",
+            "stage": "validation",
+            "text": "ما مدى تجربتك السابقة مع النشاط الذي اخترته في إجاباتك؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "مارسته عدة مرات",
+                    "diagnostics": {
+                        "experience": "high"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "جربت بعض أجزائه فقط",
+                    "diagnostics": {
+                        "experience": "low"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "شاهدت الآخرين يمارسونه دون تجربته",
+                    "diagnostics": {
+                        "experience": "none"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "لم أتعرف عليه من قبل",
+                    "diagnostics": {
+                        "experience": "unknown"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "experience"
+        },
+        {
+            "id": "V03",
+            "stage": "validation",
+            "text": "إذا كانت المهمة التقنية صعبة لكنها تثير فضولك، ماذا تفعل؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "أواصل المحاولة حتى أفهمها",
+                    "diagnostics": {
+                        "difficulty_response": "persist"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "أطلب مساعدة ثم أتابع العمل",
+                    "diagnostics": {
+                        "difficulty_response": "seek_help"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "أستمر إذا شعرت أن النتيجة تستحق الجهد",
+                    "diagnostics": {
+                        "difficulty_response": "conditional"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "أفضل الانتقال إلى مهمة أخرى",
+                    "diagnostics": {
+                        "difficulty_response": "withdraw"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "difficulty"
+        },
+        {
+            "id": "V04",
+            "stage": "validation",
+            "text": "إذا واجهت المشكلة نفسها عدة مرات أثناء العمل، ما شعورك الأقرب؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "أستمتع بالبحث عن السبب الجذري",
+                    "diagnostics": {
+                        "fatigue": "low",
+                        "aversion": "low"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "أشعر بالإحباط لكن أرغب في حلها",
+                    "diagnostics": {
+                        "fatigue": "medium",
+                        "aversion": "low"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "أفقد اهتمامي إذا تكررت دون تقدم",
+                    "diagnostics": {
+                        "fatigue": "high",
+                        "aversion": "uncertain"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "أفضل المهام التي تظهر نتائجها بسرعة",
+                    "diagnostics": {
+                        "fatigue": "uncertain",
+                        "aversion": "uncertain"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            },
+            "diagnostic_type": "fatigue"
+        },
+        {
+            "id": "V05",
+            "stage": "validation",
+            "text": "إذا كان بإمكانك اختيار مهمة يومية في فريق تقني، ماذا تختار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "بناء وظائف أو أدوات جديدة",
+                    "diagnostics": {
+                        "preference": "building"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "تحليل معلومات واستخراج نتائج",
+                    "diagnostics": {
+                        "preference": "analysis"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "متابعة البنية والخدمات والتأكد من استقرارها",
+                    "diagnostics": {
+                        "preference": "operations"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "التحقيق في المشكلات والمخاطر",
+                    "diagnostics": {
+                        "preference": "investigation"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            },
+            "diagnostic_type": "preference"
+        },
+        {
+            "id": "V06",
+            "stage": "validation",
+            "text": "أي نوع من المهام قد يستهلك طاقتك أكثر حتى لو كنت قادرًا على إنجازه؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تنفيذ تفاصيل برمجية متكررة لفترة طويلة",
+                    "diagnostics": {
+                        "fatigue": "high",
+                        "fatigue_type": "repetitive_work"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "تحليل مشكلات غامضة دون نتائج واضحة",
+                    "diagnostics": {
+                        "fatigue": "high",
+                        "fatigue_type": "ambiguity"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "متابعة إعدادات وأجهزة وخدمات كثيرة",
+                    "diagnostics": {
+                        "fatigue": "high",
+                        "fatigue_type": "operations"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "التعامل مع تغييرات متكررة في متطلبات التصميم",
+                    "diagnostics": {
+                        "fatigue": "high",
+                        "fatigue_type": "changing_requirements"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "fatigue"
+        },
+        {
+            "id": "V07",
+            "stage": "validation",
+            "text": "بعد معرفة طبيعة الأنشطة التالية، أيها أقل رغبة لديك في تكراره؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "تنفيذ تفاصيل برمجية واختبارها",
+                    "diagnostics": {
+                        "aversion_area": "software"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "تحليل البيانات ومراجعة النتائج",
+                    "diagnostics": {
+                        "aversion_area": "data"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "إعداد الأجهزة والخدمات ومتابعتها",
+                    "diagnostics": {
+                        "aversion_area": "infrastructure"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "فحص الأنظمة والبحث عن المخاطر",
+                    "diagnostics": {
+                        "aversion_area": "security"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            },
+            "diagnostic_type": "aversion"
+        },
+        {
+            "id": "V08",
+            "stage": "validation",
+            "text": "أي بيئة عمل تبدو أقل ملاءمة لطريقتك المفضلة في العمل؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "بيئة تركز على بناء المنتجات والوظائف",
+                    "diagnostics": {
+                        "environment_aversion": "building"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "بيئة تركز على تحليل البيانات والنتائج",
+                    "diagnostics": {
+                        "environment_aversion": "analysis"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "بيئة تركز على تشغيل البنية ومراقبتها",
+                    "diagnostics": {
+                        "environment_aversion": "operations"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "بيئة تركز على التحقيق والمخاطر الأمنية",
+                    "diagnostics": {
+                        "environment_aversion": "investigation"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security"
+                ]
+            },
+            "diagnostic_type": "aversion"
+        },
+        {
+            "id": "V09",
+            "stage": "validation",
+            "text": "إذا عملت على مشروع طويل، ما الذي يساعدك أكثر على الاستمرار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "رؤية المنتج يتطور ويصبح قابلًا للاستخدام",
+                    "diagnostics": {
+                        "motivation": "product_progress"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "اكتشاف معلومات ونتائج لم تكن واضحة",
+                    "diagnostics": {
+                        "motivation": "discovery"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "تحسين الكفاءة والأداء تدريجيًا",
+                    "diagnostics": {
+                        "motivation": "optimization"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "حل مشكلة معقدة والوصول إلى سببها",
+                    "diagnostics": {
+                        "motivation": "problem_solving"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "motivation"
+        },
+        {
+            "id": "V10",
+            "stage": "validation",
+            "text": "كيف تنظر إلى تعلم تقنيات جديدة بصورة مستمرة؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "أجده ممتعًا وأبحث عن فرص للتعلم",
+                    "diagnostics": {
+                        "learning_attitude": "positive"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "أتقبله عندما يكون مرتبطًا بمشروع أعمل عليه",
+                    "diagnostics": {
+                        "learning_attitude": "conditional"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "أفضل الاستقرار على أدوات وتقنيات أعرفها",
+                    "diagnostics": {
+                        "learning_attitude": "stable"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "لا أستطيع الحكم قبل معرفة المجال",
+                    "diagnostics": {
+                        "learning_attitude": "unknown"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "learning_attitude"
+        },
+        {
+            "id": "V11",
+            "stage": "validation",
+            "text": "إذا عُرضت عليك فرصة لتجربة نشاط تقني لم تختره سابقًا، ماذا تفعل؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "أجربه لأعرف إن كان مناسبًا لي",
+                    "diagnostics": {
+                        "openness": "high"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "أجربه إذا كان مرتبطًا بمجال يهمني",
+                    "diagnostics": {
+                        "openness": "conditional"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "أفضل عدم تجربته حاليًا",
+                    "diagnostics": {
+                        "openness": "low"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "أحتاج إلى معرفة تفاصيله قبل اتخاذ القرار",
+                    "diagnostics": {
+                        "openness": "unknown"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "openness"
+        },
+        {
+            "id": "V12",
+            "stage": "validation",
+            "text": "بعد تجربة نشاط تقني جديد، ما النتيجة التي تجعلك ترغب في الاستمرار؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "أشعر أن النشاط ممتع رغم صعوبته",
+                    "diagnostics": {
+                        "post_experience": "enjoyment"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "أستمتع به وأرغب في تطوير مستواي",
+                    "diagnostics": {
+                        "post_experience": "engagement"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "أستمر لأنني أريد إتقانه حتى لو لم يكن ممتعًا دائمًا",
+                    "diagnostics": {
+                        "post_experience": "mastery"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "أفضّل الأنشطة التي تتطلب جهدًا أقل",
+                    "diagnostics": {
+                        "post_experience": "low_effort"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "post_experience"
+        }
+    ]
+}
