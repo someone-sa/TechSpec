@@ -41,5 +41,104 @@
       "name_ar": "الحوسبة السحابية",
       "description": "Providing and managing computing resources and services through cloud platforms."
     }
+  },
+
+  "properties": {
+    "P1": {
+      "key": "mathematics",
+      "name": "Mathematics",
+      "name_ar": "الرياضيات",
+      "description": "Interest in mathematical concepts and problem solving."
+    },
+    "P2": {
+      "key": "statistics",
+      "name": "Statistics",
+      "name_ar": "الإحصاء",
+      "description": "Interest in statistical methods and probability."
+    },
+    "P3": {
+      "key": "data_analysis",
+      "name": "Data Analysis",
+      "name_ar": "تحليل البيانات",
+      "description": "Interest in analyzing data and discovering patterns."
+    },
+    "P4": {
+      "key": "programming",
+      "name": "Programming",
+      "name_ar": "البرمجة",
+      "description": "Interest in writing code and developing software."
+    },
+    "P5": {
+      "key": "algorithms",
+      "name": "Algorithms",
+      "name_ar": "الخوارزميات",
+      "description": "Interest in designing algorithms and computational solutions."
+    },
+    "P6": {
+      "key": "security",
+      "name": "Security",
+      "name_ar": "الأمن والحماية",
+      "description": "Interest in protecting systems, networks, and data."
+    },
+    "P7": {
+      "key": "networking",
+      "name": "Networking",
+      "name_ar": "الشبكات والاتصال",
+      "description": "Interest in computer networks and communication between devices."
+    },
+    "P8": {
+      "key": "ui_ux_design",
+      "name": "UI/UX Design",
+      "name_ar": "تصميم الواجهات وتجربة المستخدم",
+      "description": "Interest in designing user interfaces and improving user experience."
+    },
+    "P9": {
+      "key": "application_development",
+      "name": "Application Development",
+      "name_ar": "بناء التطبيقات",
+      "description": "Interest in developing software applications."
+    },
+    "P10": {
+      "key": "infrastructure",
+      "name": "Infrastructure",
+      "name_ar": "البنية التحتية والخوادم",
+      "description": "Interest in servers, infrastructure, and computing resources."
+    },
+    "P11": {
+      "key": "technical_investigation",
+      "name": "Technical Investigation",
+      "name_ar": "التحقيق واستكشاف الأخطاء",
+      "description": "Interest in investigating technical problems and finding their causes."
+    },
+    "P12": {
+      "key": "automation",
+      "name": "Automation",
+      "name_ar": "الأتمتة",
+      "description": "Interest in automating tasks and processes using technology."
+    },
+    "P13": {
+      "key": "intelligent_models",
+      "name": "Intelligent Models",
+      "name_ar": "بناء النماذج الذكية",
+      "description": "Interest in developing intelligent models and machine learning solutions."
+    },
+    "P14": {
+      "key": "system_design",
+      "name": "System Design",
+      "name_ar": "تصميم الأنظمة والموثوقية",
+      "description": "Interest in designing reliable and well-structured systems."
+    },
+    "P15": {
+      "key": "web_technologies",
+      "name": "Web Technologies",
+      "name_ar": "تقنيات الويب والمتصفح",
+      "description": "Interest in web technologies and browser-based applications."
+    },
+    "P16": {
+      "key": "mobile_features",
+      "name": "Mobile Features",
+      "name_ar": "خصائص الأجهزة المحمولة",
+      "description": "Interest in mobile device capabilities and their integration into applications."
+    }
   }
 }
