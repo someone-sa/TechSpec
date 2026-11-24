@@ -1,0 +1,45 @@
+
+{
+  "specializations": {
+    "AI": {
+      "name": "Artificial Intelligence",
+      "name_ar": "الذكاء الاصطناعي",
+      "description": "Developing intelligent systems that perform tasks requiring learning, reasoning, and pattern recognition."
+    },
+    "DS": {
+      "name": "Data Science",
+      "name_ar": "علم البيانات",
+      "description": "Analyzing data using statistical methods and computational techniques to discover patterns and extract insights."
+    },
+    "CY": {
+      "name": "Cybersecurity",
+      "name_ar": "الأمن السيبراني",
+      "description": "Protecting systems, networks, and data by identifying vulnerabilities and responding to security threats."
+    },
+    "SE": {
+      "name": "Software Engineering",
+      "name_ar": "هندسة البرمجيات",
+      "description": "Designing, developing, testing, and maintaining reliable software systems using engineering principles."
+    },
+    "WD": {
+      "name": "Web Development",
+      "name_ar": "تطوير الويب",
+      "description": "Building websites and applications that operate through web browsers."
+    },
+    "MD": {
+      "name": "Mobile Development",
+      "name_ar": "تطوير تطبيقات الأجهزة المحمولة",
+      "description": "Developing applications for mobile devices and utilizing their hardware and software capabilities."
+    },
+    "NW": {
+      "name": "Computer Networks",
+      "name_ar": "شبكات الحاسوب",
+      "description": "Designing, managing, and maintaining computer networks and communication between devices."
+    },
+    "CL": {
+      "name": "Cloud Computing",
+      "name_ar": "الحوسبة السحابية",
+      "description": "Providing and managing computing resources and services through cloud platforms."
+    }
+  }
+}
