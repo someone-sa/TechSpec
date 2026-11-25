@@ -1,4 +1,6 @@
 
+import pytest
+
 from scoring import (
     get_property_value,
     calculate_fit_score,
@@ -18,189 +20,216 @@ from inference_engine import (
 )
 
 
-knowledge_base = load_knowledge_base()
+@pytest.fixture
+def knowledge_base():
+    return load_knowledge_base()
 
 
-# ==========================================
-# Test 1: Empty profile
-# ==========================================
+@pytest.fixture
+def empty_profile():
+    return {
+        "responses": [],
+        "evidence": {},
+        "diagnostics": {}
+    }
 
-empty_profile = {
-    "responses": [],
-    "evidence": {},
-    "diagnostics": {}
-}
 
-scores = calculate_all_scores(
+@pytest.fixture
+def profile():
+    return {
+        "responses": [],
+        "evidence": {
+            "programming": {
+                "total_strength": 6,
+                "count": 2,
+                "max_strength": 3,
+                "observations": []
+            }
+        },
+        "diagnostics": {}
+    }
+
+
+def test_empty_profile_scores(
     empty_profile,
     knowledge_base
-)
+):
 
-fit_scores = calculate_all_fit_scores(
-    empty_profile,
-    knowledge_base
-)
+    scores = calculate_all_scores(
+        empty_profile,
+        knowledge_base
+    )
 
-coverages = calculate_all_coverages(
-    empty_profile,
-    knowledge_base
-)
+    fit_scores = calculate_all_fit_scores(
+        empty_profile,
+        knowledge_base
+    )
 
-assert all(score == 0 for score in scores.values())
-assert all(score == 0 for score in fit_scores.values())
-assert all(coverage == 0 for coverage in coverages.values())
+    coverages = calculate_all_coverages(
+        empty_profile,
+        knowledge_base
+    )
+
+    assert all(score == 0 for score in scores.values())
+    assert all(score == 0 for score in fit_scores.values())
+    assert all(coverage == 0 for coverage in coverages.values())
 
 
-# ==========================================
-# Test 2: Evidence interpretation
-# ==========================================
+def test_evidence_interpretation(profile):
 
-profile = {
-    "responses": [],
-    "evidence": {
-        "programming": {
-            "total_strength": 6,
-            "count": 2,
-            "max_strength": 3,
-            "observations": []
-        }
-    },
-    "diagnostics": {}
-}
+    value, maximum = get_property_value(
+        profile,
+        "programming"
+    )
 
-value, maximum = get_property_value(
+    assert value == 3
+    assert maximum == 3
+
+    assert get_student_value(
+        profile,
+        "programming"
+    ) == 3
+
+
+def test_fit_score(profile, knowledge_base):
+
+    fit_score = calculate_fit_score(
+        profile,
+        "SE",
+        knowledge_base
+    )
+
+    assert fit_score == 100
+
+
+def test_specialization_coverage(
     profile,
-    "programming"
-)
-
-assert value == 3
-assert maximum == 3
-
-assert get_student_value(
-    profile,
-    "programming"
-) == 3
-
-
-# ==========================================
-# Test 3: Fit Score
-# ==========================================
-
-fit_score = calculate_fit_score(
-    profile,
-    "SE",
     knowledge_base
-)
+):
 
-assert fit_score == 100
+    coverage = calculate_specialization_coverage(
+        profile,
+        "SE",
+        knowledge_base
+    )
 
-print("Software Engineering Fit Score:", fit_score)
+    assert 0 < coverage < 100
 
 
-# ==========================================
-# Test 4: Coverage
-# ==========================================
-
-coverage = calculate_specialization_coverage(
+def test_overall_score_and_backward_compatibility(
     profile,
-    "SE",
     knowledge_base
-)
+):
 
-assert 0 < coverage < 100
+    fit_score = calculate_fit_score(
+        profile,
+        "SE",
+        knowledge_base
+    )
 
-print("Software Engineering Coverage:", coverage)
+    coverage = calculate_specialization_coverage(
+        profile,
+        "SE",
+        knowledge_base
+    )
+
+    overall_score = calculate_overall_score(
+        profile,
+        "SE",
+        knowledge_base
+    )
+
+    expected_score = round(
+        fit_score * coverage / 100,
+        2
+    )
+
+    assert overall_score == expected_score
+    assert overall_score < fit_score
+
+    assert calculate_specialization_score(
+        profile,
+        "SE",
+        knowledge_base
+    ) == overall_score
 
 
-# ==========================================
-# Test 5: Overall Score
-# ==========================================
-
-overall_score = calculate_overall_score(
-    profile,
-    "SE",
-    knowledge_base
-)
-
-expected_score = round(
-    fit_score * coverage / 100,
-    2
-)
-
-assert overall_score == expected_score
-assert overall_score < fit_score
-
-# Backward compatibility
-assert calculate_specialization_score(
-    profile,
-    "SE",
-    knowledge_base
-) == overall_score
-
-print("Software Engineering Overall Score:", overall_score)
-
-
-# ==========================================
-# Test 6: Unknown properties remain unknown
-# ==========================================
-
-assert get_student_value(
-    empty_profile,
-    "mathematics"
-) is None
-
-condition = {
-    "property": "mathematics",
-    "operator": ">=",
-    "value": 2
-}
-
-assert evaluate_condition(
-    condition,
+def test_unknown_properties_remain_unknown(
     empty_profile
-) is False
+):
+
+    assert get_student_value(
+        empty_profile,
+        "mathematics"
+    ) is None
+
+    condition = {
+        "property": "mathematics",
+        "operator": ">=",
+        "value": 2
+    }
+
+    assert evaluate_condition(
+        condition,
+        empty_profile
+    ) is False
 
 
-# ==========================================
-# Test 7: Inference with empty evidence
-# ==========================================
-
-inference_result = run_inference(
+def test_inference_with_empty_evidence(
     empty_profile,
     knowledge_base
-)
+):
 
-assert inference_result["matched_rules"] == []
-assert inference_result["recommended_specializations"] == []
+    result = run_inference(
+        empty_profile,
+        knowledge_base
+    )
+
+    assert result["matched_rules"] == []
+    assert result["recommended_specializations"] == []
 
 
-# ==========================================
-# Test 8: Ranking consistency
-# ==========================================
-
-all_scores = calculate_all_scores(
+def test_ranking_consistency(
     profile,
     knowledge_base
-)
+):
 
-assert list(all_scores.values()) == sorted(
-    all_scores.values(),
-    reverse=True
-)
+    all_scores = calculate_all_scores(
+        profile,
+        knowledge_base
+    )
 
-
-# ==========================================
-# Test 9: Score boundaries
-# ==========================================
-
-for score in all_scores.values():
-    assert 0 <= score <= 100
-
-for score in fit_scores.values():
-    assert 0 <= score <= 100
-
-for item in coverages.values():
-    assert 0 <= item <= 100
+    assert list(all_scores.values()) == sorted(
+        all_scores.values(),
+        reverse=True
+    )
 
 
-print("\nScoring and Inference: All tests passed!")
+def test_score_boundaries(
+    profile,
+    knowledge_base
+):
+
+    all_scores = calculate_all_scores(
+        profile,
+        knowledge_base
+    )
+
+    fit_scores = calculate_all_fit_scores(
+        profile,
+        knowledge_base
+    )
+
+    coverages = calculate_all_coverages(
+        profile,
+        knowledge_base
+    )
+
+    for score in all_scores.values():
+        assert 0 <= score <= 100
+
+    for score in fit_scores.values():
+        assert 0 <= score <= 100
+
+    for coverage in coverages.values():
+        assert 0 <= coverage <= 100
