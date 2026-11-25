@@ -291,4 +291,62 @@ def calculate_all_coverages(student_profile, knowledge_base):
             key=lambda item: item[1],
             reverse=True
         )
+        
     )
+
+def calculate_hybrid_score(
+    student_profile,
+    specialization_code,
+    knowledge_base
+):
+    """
+    Calculate Hybrid Score:
+    80% Fit + 20% Coverage.
+    """
+
+    fit = calculate_fit_score(
+        student_profile,
+        specialization_code,
+        knowledge_base
+    )
+
+    coverage = calculate_specialization_coverage(
+        student_profile,
+        specialization_code,
+        knowledge_base
+    )
+
+    hybrid = (0.8 * fit) + (0.2 * coverage)
+
+    return round(
+        max(0, min(100, hybrid)),
+        2
+    )
+
+
+def calculate_all_hybrid_scores(
+    student_profile,
+    knowledge_base
+):
+    """
+    Calculate and rank all specializations by Hybrid Score.
+    """
+
+    specializations = knowledge_base["specializations"]
+    scores = {}
+
+    for specialization_code in specializations:
+        scores[specialization_code] = calculate_hybrid_score(
+            student_profile,
+            specialization_code,
+            knowledge_base
+        )
+
+    return dict(
+        sorted(
+            scores.items(),
+            key=lambda item: item[1],
+            reverse=True
+        )
+    )
+
