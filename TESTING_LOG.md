@@ -471,3 +471,28 @@ Investigate specialization discrimination, particularly:
 
 Do not modify the scoring formula until the causes
 of these classification errors are understood.
+
+## Rule Calibration and Coverage Testing
+
+**Date:** November 24, 2026
+
+### Changes
+- Updated all 24 inference rules.
+- Calibrated evidence thresholds to the adaptive evidence scale (1–3).
+- Preserved the existing specialization and property structure.
+
+### Test Results
+- Knowledge Base Loading: Passed
+- Inference Engine Unit Test: Passed
+- Scoring Tests: Passed
+- Explanation Tests: Passed
+- Rule Coverage Test: 8/8 Passed (100%)
+
+### Coverage
+All eight specializations were correctly identified
+in their corresponding synthetic test scenarios.
+
+### Notes
+The coverage test uses controlled synthetic profiles.
+Its 100% result does not represent real-world
+recommendation accuracy.

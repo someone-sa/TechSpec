@@ -209,248 +209,250 @@
     }
   },
 
-  "rules": [
-    {
-      "id": "R1",
-      "specialization": "AI",
-      "conditions": [
-        {"property": "intelligent_models", "operator": ">=", "value": 3},
-        {"property": "algorithms", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in intelligent models, algorithms, and programming."
-    },
-    {
-      "id": "R2",
-      "specialization": "AI",
-      "conditions": [
-        {"property": "mathematics", "operator": ">=", "value": 3},
-        {"property": "algorithms", "operator": ">=", "value": 3},
-        {"property": "intelligent_models", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student shows interest in mathematical and algorithmic foundations of intelligent systems."
-    },
-    {
-      "id": "R3",
-      "specialization": "AI",
-      "conditions": [
-        {"property": "intelligent_models", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 3},
-        {"property": "data_analysis", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student combines programming, intelligent models, and data analysis."
-    },
-    {
-      "id": "R4",
-      "specialization": "DS",
-      "conditions": [
-        {"property": "statistics", "operator": ">=", "value": 3},
-        {"property": "data_analysis", "operator": ">=", "value": 3},
-        {"property": "mathematics", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in statistical methods and mathematical data analysis."
-    },
-    {
-      "id": "R5",
-      "specialization": "DS",
-      "conditions": [
-        {"property": "data_analysis", "operator": ">=", "value": 3},
-        {"property": "statistics", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student enjoys discovering patterns and investigating data."
-    },
-    {
-      "id": "R6",
-      "specialization": "DS",
-      "conditions": [
-        {"property": "data_analysis", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 3},
-        {"property": "algorithms", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in using programming and algorithms to analyze data."
-    },
-    {
-      "id": "R7",
-      "specialization": "CY",
-      "conditions": [
-        {"property": "security", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 3},
-        {"property": "networking", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in security, technical investigation, and networks."
-    },
-    {
-      "id": "R8",
-      "specialization": "CY",
-      "conditions": [
-        {"property": "security", "operator": ">=", "value": 3},
-        {"property": "infrastructure", "operator": ">=", "value": 3},
-        {"property": "system_design", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in securing systems and technical infrastructure."
-    },
-    {
-      "id": "R9",
-      "specialization": "CY",
-      "conditions": [
-        {"property": "security", "operator": ">=", "value": 3},
-        {"property": "automation", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in security automation and programming."
-    },
-    {
-      "id": "R10",
-      "specialization": "SE",
-      "conditions": [
-        {"property": "system_design", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 3},
-        {"property": "application_development", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in designing and developing structured software systems."
-    },
-    {
-      "id": "R11",
-      "specialization": "SE",
-      "conditions": [
-        {"property": "programming", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 3},
-        {"property": "system_design", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in programming, troubleshooting, and software system design."
-    },
-    {
-      "id": "R12",
-      "specialization": "SE",
-      "conditions": [
-        {"property": "algorithms", "operator": ">=", "value": 3},
-        {"property": "application_development", "operator": ">=", "value": 3},
-        {"property": "system_design", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in algorithms and building well-structured applications."
-    },
-    {
-      "id": "R13",
-      "specialization": "WD",
-      "conditions": [
-        {"property": "web_technologies", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 2},
-        {"property": "application_development", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in web technologies and browser-based application development."
-    },
-    {
-      "id": "R14",
-      "specialization": "WD",
-      "conditions": [
-        {"property": "ui_ux_design", "operator": ">=", "value": 3},
-        {"property": "web_technologies", "operator": ">=", "value": 3},
-        {"property": "application_development", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student combines user interface design with web development."
-    },
-    {
-      "id": "R15",
-      "specialization": "WD",
-      "conditions": [
-        {"property": "programming", "operator": ">=", "value": 3},
-        {"property": "web_technologies", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in programming web applications and troubleshooting technical issues."
-    },
-    {
-      "id": "R16",
-      "specialization": "MD",
-      "conditions": [
-        {"property": "mobile_features", "operator": ">=", "value": 3},
-        {"property": "application_development", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in developing applications for mobile devices."
-    },
-    {
-      "id": "R17",
-      "specialization": "MD",
-      "conditions": [
-        {"property": "ui_ux_design", "operator": ">=", "value": 3},
-        {"property": "mobile_features", "operator": ">=", "value": 3},
-        {"property": "application_development", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student combines user experience design with mobile application development."
-    },
-    {
-      "id": "R18",
-      "specialization": "MD",
-      "conditions": [
-        {"property": "programming", "operator": ">=", "value": 3},
-        {"property": "mobile_features", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in programming mobile applications and investigating technical issues."
-    },
-    {
-      "id": "R19",
-      "specialization": "NW",
-      "conditions": [
-        {"property": "networking", "operator": ">=", "value": 3},
-        {"property": "infrastructure", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in network infrastructure and troubleshooting."
-    },
-    {
-      "id": "R20",
-      "specialization": "NW",
-      "conditions": [
-        {"property": "networking", "operator": ">=", "value": 3},
-        {"property": "security", "operator": ">=", "value": 3},
-        {"property": "infrastructure", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in network management, security, and infrastructure."
-    },
-    {
-      "id": "R21",
-      "specialization": "NW",
-      "conditions": [
-        {"property": "networking", "operator": ">=", "value": 3},
-        {"property": "automation", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in network automation and programming."
-    },
-    {
-      "id": "R22",
-      "specialization": "CL",
-      "conditions": [
-        {"property": "infrastructure", "operator": ">=", "value": 3},
-        {"property": "system_design", "operator": ">=", "value": 3},
-        {"property": "automation", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in cloud infrastructure, system design, and automation."
-    },
-    {
-      "id": "R23",
-      "specialization": "CL",
-      "conditions": [
-        {"property": "infrastructure", "operator": ">=", "value": 3},
-        {"property": "automation", "operator": ">=", "value": 3},
-        {"property": "programming", "operator": ">=", "value": 2}
-      ],
-      "explanation": "The student is interested in infrastructure management and automation using programming."
-    },
-    {
-      "id": "R24",
-      "specialization": "CL",
-      "conditions": [
-        {"property": "system_design", "operator": ">=", "value": 3},
-        {"property": "infrastructure", "operator": ">=", "value": 3},
-        {"property": "technical_investigation", "operator": ">=", "value": 3}
-      ],
-      "explanation": "The student is interested in system design, infrastructure, and investigating operational issues."
-    }
-  ]
+  "rules": 
+[
+  {
+    "id": "R1",
+    "specialization": "AI",
+    "conditions": [
+      {"property": "intelligent_models", "operator": ">=", "value": 2.4},
+      {"property": "algorithms", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 2.4}
+    ],
+    "explanation": "The student is interested in intelligent models, algorithms, and programming."
+  },
+  {
+    "id": "R2",
+    "specialization": "AI",
+    "conditions": [
+      {"property": "mathematics", "operator": ">=", "value": 2.4},
+      {"property": "algorithms", "operator": ">=", "value": 2.4},
+      {"property": "intelligent_models", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student shows interest in mathematical and algorithmic foundations of intelligent systems."
+  },
+  {
+    "id": "R3",
+    "specialization": "AI",
+    "conditions": [
+      {"property": "intelligent_models", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 2.4},
+      {"property": "data_analysis", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student combines programming, intelligent models, and data analysis."
+  },
+  {
+    "id": "R4",
+    "specialization": "DS",
+    "conditions": [
+      {"property": "statistics", "operator": ">=", "value": 2.4},
+      {"property": "data_analysis", "operator": ">=", "value": 2.4},
+      {"property": "mathematics", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in statistical methods and mathematical data analysis."
+  },
+  {
+    "id": "R5",
+    "specialization": "DS",
+    "conditions": [
+      {"property": "data_analysis", "operator": ">=", "value": 2.4},
+      {"property": "statistics", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student enjoys discovering patterns and investigating data."
+  },
+  {
+    "id": "R6",
+    "specialization": "DS",
+    "conditions": [
+      {"property": "data_analysis", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 2.4},
+      {"property": "algorithms", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in using programming and algorithms to analyze data."
+  },
+  {
+    "id": "R7",
+    "specialization": "CY",
+    "conditions": [
+      {"property": "security", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 2.4},
+      {"property": "networking", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in security, technical investigation, and networks."
+  },
+  {
+    "id": "R8",
+    "specialization": "CY",
+    "conditions": [
+      {"property": "security", "operator": ">=", "value": 2.4},
+      {"property": "infrastructure", "operator": ">=", "value": 2.4},
+      {"property": "system_design", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in securing systems and technical infrastructure."
+  },
+  {
+    "id": "R9",
+    "specialization": "CY",
+    "conditions": [
+      {"property": "security", "operator": ">=", "value": 2.4},
+      {"property": "automation", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in security automation and programming."
+  },
+  {
+    "id": "R10",
+    "specialization": "SE",
+    "conditions": [
+      {"property": "system_design", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 2.4},
+      {"property": "application_development", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in designing and developing structured software systems."
+  },
+  {
+    "id": "R11",
+    "specialization": "SE",
+    "conditions": [
+      {"property": "programming", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 2.4},
+      {"property": "system_design", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in programming, troubleshooting, and software system design."
+  },
+  {
+    "id": "R12",
+    "specialization": "SE",
+    "conditions": [
+      {"property": "algorithms", "operator": ">=", "value": 2.4},
+      {"property": "application_development", "operator": ">=", "value": 2.4},
+      {"property": "system_design", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in algorithms and building well-structured applications."
+  },
+  {
+    "id": "R13",
+    "specialization": "WD",
+    "conditions": [
+      {"property": "web_technologies", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 1.8},
+      {"property": "application_development", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in web technologies and browser-based application development."
+  },
+  {
+    "id": "R14",
+    "specialization": "WD",
+    "conditions": [
+      {"property": "ui_ux_design", "operator": ">=", "value": 2.4},
+      {"property": "web_technologies", "operator": ">=", "value": 2.4},
+      {"property": "application_development", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student combines user interface design with web development."
+  },
+  {
+    "id": "R15",
+    "specialization": "WD",
+    "conditions": [
+      {"property": "programming", "operator": ">=", "value": 2.4},
+      {"property": "web_technologies", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in programming web applications and troubleshooting technical issues."
+  },
+  {
+    "id": "R16",
+    "specialization": "MD",
+    "conditions": [
+      {"property": "mobile_features", "operator": ">=", "value": 2.4},
+      {"property": "application_development", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in developing applications for mobile devices."
+  },
+  {
+    "id": "R17",
+    "specialization": "MD",
+    "conditions": [
+      {"property": "ui_ux_design", "operator": ">=", "value": 2.4},
+      {"property": "mobile_features", "operator": ">=", "value": 2.4},
+      {"property": "application_development", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student combines user experience design with mobile application development."
+  },
+  {
+    "id": "R18",
+    "specialization": "MD",
+    "conditions": [
+      {"property": "programming", "operator": ">=", "value": 2.4},
+      {"property": "mobile_features", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in programming mobile applications and investigating technical issues."
+  },
+  {
+    "id": "R19",
+    "specialization": "NW",
+    "conditions": [
+      {"property": "networking", "operator": ">=", "value": 2.4},
+      {"property": "infrastructure", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in network infrastructure and troubleshooting."
+  },
+  {
+    "id": "R20",
+    "specialization": "NW",
+    "conditions": [
+      {"property": "networking", "operator": ">=", "value": 2.4},
+      {"property": "security", "operator": ">=", "value": 2.4},
+      {"property": "infrastructure", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in network management, security, and infrastructure."
+  },
+  {
+    "id": "R21",
+    "specialization": "NW",
+    "conditions": [
+      {"property": "networking", "operator": ">=", "value": 2.4},
+      {"property": "automation", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in network automation and programming."
+  },
+  {
+    "id": "R22",
+    "specialization": "CL",
+    "conditions": [
+      {"property": "infrastructure", "operator": ">=", "value": 2.4},
+      {"property": "system_design", "operator": ">=", "value": 2.4},
+      {"property": "automation", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in cloud infrastructure, system design, and automation."
+  },
+  {
+    "id": "R23",
+    "specialization": "CL",
+    "conditions": [
+      {"property": "infrastructure", "operator": ">=", "value": 2.4},
+      {"property": "automation", "operator": ">=", "value": 2.4},
+      {"property": "programming", "operator": ">=", "value": 1.8}
+    ],
+    "explanation": "The student is interested in infrastructure management and automation using programming."
+  },
+  {
+    "id": "R24",
+    "specialization": "CL",
+    "conditions": [
+      {"property": "system_design", "operator": ">=", "value": 2.4},
+      {"property": "infrastructure", "operator": ">=", "value": 2.4},
+      {"property": "technical_investigation", "operator": ">=", "value": 2.4}
+    ],
+    "explanation": "The student is interested in system design, infrastructure, and investigating operational issues."
+  }
+]
+
 
 
 }
