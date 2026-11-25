@@ -8,6 +8,8 @@ from inference_engine import (
 
 from scoring import (
     calculate_all_scores,
+    calculate_all_fit_scores,
+    calculate_all_hybrid_scores,
     calculate_all_coverages
 )
 
@@ -58,6 +60,7 @@ questions_data = get_questions_data()
 # --------------------------------------------------
 
 def initialize_session():
+
     if "student_profile" not in st.session_state:
         st.session_state.student_profile = (
             create_student_profile()
@@ -71,6 +74,7 @@ def initialize_session():
 
 
 def reset_questionnaire():
+
     st.session_state.student_profile = (
         create_student_profile()
     )
@@ -89,7 +93,9 @@ initialize_session()
 # --------------------------------------------------
 
 def get_question_by_id(question_id):
+
     for question in questions_data["questions"]:
+
         if question["id"] == question_id:
             return question
 
@@ -97,6 +103,7 @@ def get_question_by_id(question_id):
 
 
 def get_next_question():
+
     return select_next_question(
         questions_data,
         st.session_state.student_profile,
@@ -105,14 +112,17 @@ def get_next_question():
 
 
 def initialize_current_question():
+
     if st.session_state.completed:
         return
 
     if st.session_state.current_question_id is None:
+
         question = get_next_question()
 
         if question is None:
             st.session_state.completed = True
+
         else:
             st.session_state.current_question_id = (
                 question["id"]
@@ -124,36 +134,56 @@ def initialize_current_question():
 # --------------------------------------------------
 
 def calculate_results():
+
     profile = st.session_state.student_profile
 
-    scores = calculate_all_scores(
+    # Calculate Hybrid Scores
+    hybrid_scores = calculate_all_hybrid_scores(
         profile,
         knowledge_base
     )
 
+    # Calculate Fit Scores
+    fit_scores = calculate_all_fit_scores(
+        profile,
+        knowledge_base
+    )
+
+    # Calculate Overall Scores
+    overall_scores = calculate_all_scores(
+        profile,
+        knowledge_base
+    )
+
+    # Calculate Coverage
     coverages = calculate_all_coverages(
         profile,
         knowledge_base
     )
 
+    # Run Rule-Based Inference
     inference_result = run_inference(
         profile,
         knowledge_base
     )
 
+    # Generate Explanations for Top 3
     explanations = {}
 
-    for code in list(scores.keys())[:3]:
+    for code in list(hybrid_scores.keys())[:3]:
+
         explanations[code] = generate_explanation(
             profile,
             code,
             knowledge_base,
             inference_result["matched_rules"],
-            scores[code]
+            hybrid_scores[code]
         )
 
     return {
-        "scores": scores,
+        "scores": hybrid_scores,
+        "fit_scores": fit_scores,
+        "overall_scores": overall_scores,
         "coverages": coverages,
         "inference": inference_result,
         "explanations": explanations
@@ -203,6 +233,7 @@ def show_questionnaire():
     )
 
     if question is None:
+
         st.session_state.completed = True
         st.rerun()
         return
@@ -221,10 +252,11 @@ def show_questionnaire():
 
     with col2:
         st.caption(
-            f"الحد الأدنى للإجابة: {settings['minimum_questions']}"
+            f"الحد الأدنى للإجابة: "
+            f"{settings['minimum_questions']}"
         )
 
-    # Stage names
+    # Stage Names
     stage_names = {
         "exploration": "الاستكشاف العام",
         "deepening": "التعمق في الميول",
@@ -237,11 +269,15 @@ def show_questionnaire():
         question["stage"]
     )
 
-    st.markdown(f"**المرحلة: {stage_name}**")
+    st.markdown(
+        f"**المرحلة: {stage_name}**"
+    )
 
-    st.markdown("### " + question["text"])
+    st.markdown(
+        "### " + question["text"]
+    )
 
-    # Answer form
+    # Answer Form
     with st.form(
         key=f"question_form_{question['id']}"
     ):
@@ -274,11 +310,13 @@ def show_questionnaire():
         if submitted:
 
             if selected_option is None:
+
                 st.warning(
                     "يرجى اختيار إجابة قبل المتابعة."
                 )
 
             else:
+
                 process_answer(
                     profile,
                     question,
@@ -288,10 +326,12 @@ def show_questionnaire():
                 next_question = get_next_question()
 
                 if next_question is None:
+
                     st.session_state.current_question_id = None
                     st.session_state.completed = True
 
                 else:
+
                     st.session_state.current_question_id = (
                         next_question["id"]
                     )
@@ -309,67 +349,111 @@ def show_results():
 
     results = calculate_results()
 
+    # Scoring Results
     scores = results["scores"]
+    fit_scores = results["fit_scores"]
+    overall_scores = results["overall_scores"]
     coverages = results["coverages"]
 
     explanations = results["explanations"]
 
-    st.success("اكتمل الاستبيان بنجاح!")
+    inference_result = results["inference"]
+
+    # Completion Message
+    st.success(
+        "اكتمل الاستبيان بنجاح!"
+    )
 
     st.title("📊 نتائج التحليل")
 
     st.markdown(
-        f"عدد الأسئلة التي أجبت عنها: **{len(profile['responses'])}**"
+        f"عدد الأسئلة التي أجبت عنها: "
+        f"**{len(profile['responses'])}**"
     )
 
     st.divider()
 
-    # Best specialization
+    # --------------------------------------------------
+    # Best Specialization
+    # --------------------------------------------------
+
     best_code = next(iter(scores))
 
     best_info = knowledge_base["specializations"][
         best_code
     ]
 
-    best_explanation = explanations[best_code]
-
     best_name = best_info.get(
         "name_ar",
         best_info["name"]
     )
 
-    st.subheader("التخصص الأعلى توافقًا معك")
+    st.subheader(
+        "التخصص الأعلى توافقًا معك"
+    )
 
-    st.markdown(f"## {best_name}")
+    st.markdown(
+        f"## {best_name}"
+    )
 
-    st.write(best_info["description"])
+    st.write(
+        best_info["description"]
+    )
 
-    col1, col2 = st.columns(2)
+    # Main Metrics
+    col1, col2, col3 = st.columns(3)
 
     with col1:
+
         st.metric(
-            "درجة التوافق",
+            "الدرجة الهجينة (Hybrid Score)",
             f"{scores[best_code]}%"
         )
 
     with col2:
+
         st.metric(
-            "تغطية الأدلة",
+            "درجة التوافق (Fit Score)",
+            f"{fit_scores[best_code]}%"
+        )
+
+    with col3:
+
+        st.metric(
+            "التغطية (Coverage)",
             f"{coverages[best_code]}%"
         )
 
+    st.metric(
+        "الدرجة الإجمالية (Overall Score)",
+        f"{overall_scores[best_code]}%"
+    )
+
     st.caption(
-        "درجة التوافق تقيس مدى توافق الأدلة المسجلة مع التخصص. "
-        "أما تغطية الأدلة فتوضح مقدار المعلومات المتاحة "
-        "التي استند إليها التقييم."
+        "الدرجة الهجينة تجمع بين درجة التوافق والتغطية "
+        "وفق الأوزان التجريبية المعتمدة في النموذج الأولي. "
+        "درجة التوافق تقيس ملاءمة الأدلة المرصودة، "
+        "والتغطية توضح مقدار الأدلة المتاحة."
     )
 
     st.divider()
 
-    # All specializations
-    st.subheader("ترتيب التخصصات")
+    # --------------------------------------------------
+    # All Specializations
+    # --------------------------------------------------
 
-    for code, score in scores.items():
+    st.subheader(
+        "ترتيب التخصصات"
+    )
+
+    st.caption(
+        "الترتيب مبني على الدرجة الهجينة (Hybrid Score)."
+    )
+
+    for rank, (code, hybrid_score) in enumerate(
+        scores.items(),
+        start=1
+    ):
 
         specialization = (
             knowledge_base["specializations"][code]
@@ -380,27 +464,43 @@ def show_results():
             specialization["name"]
         )
 
+        fit = fit_scores[code]
+        overall = overall_scores[code]
         coverage = coverages[code]
 
         with st.expander(
-            f"{name} — {score}% توافق"
+            f"{rank}. {name} — {hybrid_score}%"
         ):
 
             col1, col2 = st.columns(2)
 
             with col1:
+
                 st.metric(
-                    "التوافق",
-                    f"{score}%"
+                    "الدرجة الهجينة (Hybrid Score)",
+                    f"{hybrid_score}%"
+                )
+
+                st.metric(
+                    "درجة التوافق (Fit Score)",
+                    f"{fit}%"
                 )
 
             with col2:
+
                 st.metric(
-                    "تغطية الأدلة",
+                    "التغطية (Coverage)",
                     f"{coverage}%"
                 )
 
-            st.progress(score / 100)
+                st.metric(
+                    "الدرجة الإجمالية (Overall Score)",
+                    f"{overall}%"
+                )
+
+            st.progress(
+                hybrid_score / 100
+            )
 
             st.caption(
                 specialization["description"]
@@ -408,8 +508,13 @@ def show_results():
 
     st.divider()
 
-    # Explanation of top 3
-    st.subheader("لماذا ظهرت هذه التخصصات؟")
+    # --------------------------------------------------
+    # Explanation of Top 3
+    # --------------------------------------------------
+
+    st.subheader(
+        "لماذا ظهرت هذه التخصصات؟"
+    )
 
     for code, explanation in explanations.items():
 
@@ -427,7 +532,9 @@ def show_results():
             expanded=(code == best_code)
         ):
 
-            st.markdown("**العوامل الإيجابية:**")
+            st.markdown(
+                "**العوامل الإيجابية:**"
+            )
 
             positive = explanation["positive_factors"]
 
@@ -436,55 +543,101 @@ def show_results():
                 for factor in positive:
 
                     if explanation["is_adaptive_profile"]:
+
                         st.write(
                             f"- {factor['property']}: "
-                            f"قوة الدليل {factor['evidence_strength']}/3 "
-                            f"(ظهر في {factor['evidence_count']} إجابة)"
+                            f"قوة الدليل "
+                            f"{factor['evidence_strength']}/3 "
+                            f"(ظهر في "
+                            f"{factor['evidence_count']} إجابة)"
                         )
 
                     else:
+
                         st.write(
                             f"- {factor['property']}: "
-                            f"الاهتمام {factor['interest']}/4"
+                            f"الاهتمام "
+                            f"{factor['interest']}/4"
                         )
 
             else:
+
                 st.info(
                     "لا توجد أدلة إيجابية كافية مسجلة لهذا التخصص."
                 )
 
+            # Negative Factors
             if explanation["negative_factors"]:
 
-                st.markdown("**العوامل السلبية:**")
+                st.markdown(
+                    "**العوامل السلبية:**"
+                )
 
                 for factor in explanation["negative_factors"]:
+
                     st.write(
                         f"- {factor['property']}: "
-                        f"درجة النفور {factor['dislike']}/4"
+                        f"درجة النفور "
+                        f"{factor['dislike']}/4"
                     )
 
-            # Rules
-            st.markdown("**قواعد الاستدلال المتحققة:**")
+            # Inference Rules
+            st.markdown(
+                "**قواعد الاستدلال المتحققة:**"
+            )
 
             matched_rules = explanation["matched_rules"]
 
             if matched_rules:
 
                 for rule in matched_rules:
+
                     st.write(
                         f"- {rule.get('description', rule['id'])}"
                     )
 
             else:
+
                 st.caption(
                     "لم تتحقق قاعدة استدلال لهذا التخصص. "
                     "قد يظل مرشحًا بناءً على التقييم الكمي للأدلة."
                 )
 
-    # Diagnostics
+    # --------------------------------------------------
+    # Inference Summary
+    # --------------------------------------------------
+
     st.divider()
 
-    st.subheader("ملاحظات تشخيصية")
+    st.subheader(
+        "ملخص محرك الاستدلال (Inference Engine)"
+    )
+
+    matched_rules = inference_result["matched_rules"]
+
+    if matched_rules:
+
+        st.success(
+            f"عدد قواعد الاستدلال المتحققة: "
+            f"{len(matched_rules)}"
+        )
+
+    else:
+
+        st.info(
+            "لم تتحقق قواعد استدلال في هذه الجلسة. "
+            "تم ترتيب التخصصات باستخدام التقييم الكمي للأدلة."
+        )
+
+    # --------------------------------------------------
+    # Diagnostics
+    # --------------------------------------------------
+
+    st.divider()
+
+    st.subheader(
+        "ملاحظات تشخيصية"
+    )
 
     diagnostics = profile["diagnostics"]
 
@@ -497,15 +650,21 @@ def show_results():
             )
 
             for observation in observations:
+
                 st.write(
                     f"- السؤال {observation['question_id']}: "
                     f"{observation['value']}"
                 )
 
     else:
+
         st.info(
             "لم تُسجل ملاحظات تشخيصية إضافية."
         )
+
+    # --------------------------------------------------
+    # Final Disclaimer
+    # --------------------------------------------------
 
     st.divider()
 
@@ -515,11 +674,16 @@ def show_results():
         "على قدراتك أو فرص نجاحك."
     )
 
+    # --------------------------------------------------
+    # Restart
+    # --------------------------------------------------
+
     if st.button(
         "إعادة الاختبار",
         type="primary",
         use_container_width=True
     ):
+
         reset_questionnaire()
 
 
@@ -533,17 +697,24 @@ if st.session_state.completed:
 
     profile = st.session_state.student_profile
 
-    with st.expander("Developer Debug: Questionnaire Evidence"):
+    # Developer Debug
+    with st.expander(
+        "Developer Debug: Questionnaire Evidence"
+    ):
 
-        st.write("### Selected Answers")
+        st.write(
+            "### Selected Answers"
+        )
 
         for response in profile["responses"]:
+
             question = get_question_by_id(
                 response["question_id"]
             )
 
             option = next(
-                item for item in question["options"]
+                item
+                for item in question["options"]
                 if item["id"] == response["selected_option"]
             )
 
@@ -556,9 +727,13 @@ if st.session_state.completed:
                 "diagnostics": option.get("diagnostics", {})
             })
 
-        st.write("### Aggregated Evidence")
+        st.write(
+            "### Aggregated Evidence"
+        )
 
-        st.json(profile["evidence"])
+        st.json(
+            profile["evidence"]
+        )
 
 else:
 
