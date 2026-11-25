@@ -1,8 +1,14 @@
 
+import pytest
+
 from adaptive_engine import (
     load_questions,
     select_next_question,
-    get_questionnaire_status
+    get_questionnaire_status,
+    has_sufficient_evidence,
+    calculate_path_scores,
+    calculate_rule_gain,
+    _count_diagnostic_values
 )
 
 from evidence_processor import (
@@ -10,47 +16,238 @@ from evidence_processor import (
     process_answer
 )
 
-from inference_engine import load_knowledge_base
+from inference_engine import (
+    load_knowledge_base,
+    run_inference
+)
 
 
-questions_data = load_questions()
-knowledge_base = load_knowledge_base()
+@pytest.fixture
+def questions_data():
+    return load_questions()
 
-profile = create_student_profile()
 
-# The first question should belong to exploration.
-first_question = select_next_question(
+@pytest.fixture
+def knowledge_base():
+    return load_knowledge_base()
+
+
+@pytest.fixture
+def profile():
+    return create_student_profile()
+
+
+def test_first_question_belongs_to_exploration(
     questions_data,
-    profile,
-    knowledge_base
-)
+    knowledge_base,
+    profile
+):
+    question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
 
-assert first_question is not None
-assert first_question["stage"] == "exploration"
+    assert question is not None
+    assert question["stage"] == "exploration"
 
-print("First question:", first_question["id"])
 
-# Simulate answering the first question.
-process_answer(profile, first_question, "A")
-
-# The engine should not repeat the answered question.
-second_question = select_next_question(
+def test_engine_does_not_repeat_answered_question(
     questions_data,
-    profile,
-    knowledge_base
-)
+    knowledge_base,
+    profile
+):
+    first_question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
 
-assert second_question is not None
-assert second_question["id"] != first_question["id"]
+    process_answer(profile, first_question, "A")
 
-print("Second question:", second_question["id"])
+    second_question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
 
-status = get_questionnaire_status(
-    profile,
-    questions_data
-)
+    assert second_question is not None
+    assert second_question["id"] != first_question["id"]
 
-print("Answered:", status["answered"])
-print("Stage counts:", status["stage_counts"])
 
-print("Adaptive Engine: Basic tests passed!")
+def test_questionnaire_status(
+    questions_data,
+    knowledge_base,
+    profile
+):
+    question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
+
+    process_answer(profile, question, "A")
+
+    status = get_questionnaire_status(
+        profile,
+        questions_data
+    )
+
+    assert status["answered"] == 1
+    assert status["remaining"] == (
+        status["maximum"] - 1
+    )
+
+
+def test_diagnostic_values_are_counted_correctly():
+
+    diagnostics = {
+        "openness": "high",
+        "post_experience": "engagement"
+    }
+
+    assert _count_diagnostic_values(diagnostics) == 2
+
+
+def test_nested_diagnostic_values_are_counted_correctly():
+
+    diagnostics = {
+        "group_1": {
+            "openness": "high",
+            "experience": "low"
+        },
+        "group_2": {
+            "post_experience": "engagement"
+        }
+    }
+
+    assert _count_diagnostic_values(diagnostics) == 3
+
+
+def test_diagnostic_counter_ignores_empty_values():
+
+    diagnostics = {
+        "openness": "high",
+        "experience": None,
+        "other": ""
+    }
+
+    assert _count_diagnostic_values(diagnostics) == 1
+
+
+def test_early_stopping_requires_minimum_answers(
+    knowledge_base,
+    profile
+):
+    profile["responses"] = [
+        {"question_id": f"Q{i}", "stage": "deepening"}
+        for i in range(14)
+    ]
+
+    profile["diagnostics"] = {
+        "openness": "high",
+        "experience": "low"
+    }
+
+    assert has_sufficient_evidence(
+        profile,
+        knowledge_base,
+        minimum_questions=15
+    ) is False
+
+
+def test_early_stopping_requires_matched_rule(
+    knowledge_base,
+    profile
+):
+    profile["responses"] = [
+        {"question_id": f"Q{i}", "stage": "deepening"}
+        for i in range(15)
+    ]
+
+    profile["diagnostics"] = {
+        "openness": "high",
+        "experience": "low"
+    }
+
+    # No evidence means no knowledge rule should match.
+    assert run_inference(
+        profile,
+        knowledge_base
+    )["matched_rules"] == []
+
+    assert has_sufficient_evidence(
+        profile,
+        knowledge_base,
+        minimum_questions=15
+    ) is False
+
+
+def test_path_scores_are_returned(
+    knowledge_base,
+    profile
+):
+    scores = calculate_path_scores(
+        profile,
+        knowledge_base
+    )
+
+    expected_paths = {
+        "software",
+        "data",
+        "infrastructure",
+        "security",
+        "design"
+    }
+
+    assert set(scores.keys()) == expected_paths
+    assert all(
+        isinstance(value, (int, float))
+        for value in scores.values()
+    )
+
+
+def test_rule_gain_is_non_negative(
+    questions_data,
+    knowledge_base,
+    profile
+):
+    question = next(
+        question
+        for question in questions_data["questions"]
+        if question.get("options")
+        and any(
+            option.get("evidence")
+            for option in question["options"]
+        )
+    )
+
+    gain = calculate_rule_gain(
+        question,
+        profile,
+        knowledge_base
+    )
+
+    assert gain >= 0
+
+
+def test_maximum_question_limit(
+    questions_data,
+    knowledge_base,
+    profile
+):
+    maximum = questions_data["settings"]["maximum_questions"]
+
+    profile["responses"] = [
+        {
+            "question_id": f"Q{i}",
+            "stage": "deepening"
+        }
+        for i in range(maximum)
+    ]
+
+    assert select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    ) is None
