@@ -422,8 +422,6 @@ def _calculate_information_gain(
             if item.get("property")
         }
 
-        option_properties.update(target_properties)
-
         option_gain = 0
 
         for property_name in option_properties:

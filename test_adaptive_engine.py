@@ -8,6 +8,7 @@ from adaptive_engine import (
     has_sufficient_evidence,
     calculate_path_scores,
     calculate_rule_gain,
+    _calculate_information_gain,
     _count_diagnostic_values
 )
 
@@ -350,6 +351,21 @@ def test_rule_gain_is_non_negative(
     )
 
     assert gain >= 0
+
+
+def test_information_gain_uses_properties_of_each_option(
+    questions_data,
+    profile
+):
+    question = next(
+        question for question in questions_data["questions"]
+        if question["id"] == "G01"
+    )
+
+    assert _calculate_information_gain(
+        question,
+        profile
+    ) == 2
 
 
 def test_maximum_question_limit(
