@@ -2,7 +2,7 @@
 import pytest
 
 from explanation import generate_explanation
-from scoring import calculate_specialization_score
+from scoring import calculate_hybrid_score, calculate_specialization_score
 from inference_engine import load_knowledge_base
 
 
@@ -134,3 +134,32 @@ def test_legacy_profile_compatibility(
 
     assert result["is_adaptive_profile"] is False
     assert len(result["positive_factors"]) == 2
+
+
+def test_explanation_uses_hybrid_score_and_only_its_specialization_rules(
+    adaptive_profile,
+    knowledge_base
+):
+    matched_rules = [
+        {"id": "R13", "specialization": "WD"},
+        {"id": "R19", "specialization": "NW"}
+    ]
+    hybrid_score = calculate_hybrid_score(
+        adaptive_profile,
+        "WD",
+        knowledge_base
+    )
+
+    result = generate_explanation(
+        adaptive_profile,
+        "WD",
+        knowledge_base,
+        matched_rules,
+        hybrid_score
+    )
+
+    assert result["score"] == hybrid_score
+    assert [
+        rule["id"]
+        for rule in result["matched_rules"]
+    ] == ["R13"]

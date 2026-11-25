@@ -8,6 +8,7 @@ from scoring import (
     calculate_specialization_score,
     calculate_specialization_coverage,
     calculate_all_scores,
+    calculate_all_hybrid_scores,
     calculate_all_fit_scores,
     calculate_all_coverages
 )
@@ -203,6 +204,53 @@ def test_ranking_consistency(
         all_scores.values(),
         reverse=True
     )
+
+
+def test_hybrid_ranking_is_independent_of_matched_rules(
+    knowledge_base
+):
+    profile = {
+        "responses": [],
+        "evidence": {},
+        "diagnostics": {}
+    }
+
+    values = {
+        property_info["key"]: 1
+        for property_info in knowledge_base["properties"].values()
+    }
+    values.update({
+        "web_technologies": 3,
+        "infrastructure": 2,
+        "system_design": 3,
+        "automation": 1,
+        "technical_investigation": 2,
+        "security": 2,
+        "networking": 3,
+        "programming": 2,
+        "application_development": 2
+    })
+
+    for property_name, strength in values.items():
+        profile["evidence"][property_name] = {
+            "total_strength": strength,
+            "count": 1,
+            "max_strength": 3,
+            "observations": []
+        }
+
+    inference = run_inference(profile, knowledge_base)
+    hybrid_scores = calculate_all_hybrid_scores(
+        profile,
+        knowledge_base
+    )
+
+    assert [
+        rule["id"]
+        for rule in inference["matched_rules"]
+    ] == ["R13"]
+    assert inference["recommended_specializations"] == ["WD"]
+    assert next(iter(hybrid_scores)) == "NW"
 
 
 def test_score_boundaries(
