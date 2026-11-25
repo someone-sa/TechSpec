@@ -305,6 +305,76 @@ def test_selector_continues_after_evidence_is_sufficient(
     }
 
 
+def test_final_review_questions_are_diagnostic_only_and_selected_in_order(
+    questions_data,
+    knowledge_base,
+    profile
+):
+    answered_questions = []
+    for stage, count in (
+        ("exploration", 6),
+        ("deepening", 8),
+        ("validation", 4)
+    ):
+        stage_questions = [
+            question
+            for question in questions_data["questions"]
+            if question["stage"] == stage
+        ]
+        answered_questions.extend(stage_questions[:count])
+
+    for question in answered_questions:
+        process_answer(
+            profile,
+            question,
+            question["options"][0]["id"]
+        )
+
+    assert len(profile["responses"]) == 18
+
+    first_review_question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
+    assert first_review_question["id"] == "F01"
+
+    evidence_before_review = {
+        name: (item["total_strength"], item["count"])
+        for name, item in profile["evidence"].items()
+    }
+
+    process_answer(profile, first_review_question, "I")
+
+    second_review_question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
+    assert second_review_question["id"] == "F02"
+
+    process_answer(profile, second_review_question, "B")
+
+    evidence_after_review = {
+        name: (item["total_strength"], item["count"])
+        for name, item in profile["evidence"].items()
+    }
+
+    assert evidence_after_review == evidence_before_review
+    assert profile["diagnostics"]["alternative_specialization"][0][
+        "value"
+    ] == "غير محدد"
+    assert profile["diagnostics"]["alternative_interest"][0][
+        "value"
+    ] == "مهتم"
+    assert len(profile["responses"]) == 20
+    assert select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    ) is None
+
+
 def test_path_scores_are_returned(
     knowledge_base,
     profile

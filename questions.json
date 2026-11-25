@@ -3883,6 +3883,133 @@
                 ]
             },
             "diagnostic_type": "post_experience"
+        },
+        {
+            "id": "F01",
+            "stage": "final_review",
+            "text": "بعيدًا عن ترتيب النتائج الحالي، أي تخصص ترغب في استكشافه بتجربة قصيرة؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "الذكاء الاصطناعي: بناء نموذج يتعلم من البيانات",
+                    "diagnostics": {
+                        "alternative_specialization": "الذكاء الاصطناعي"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "علم البيانات: تحليل البيانات واكتشاف الأنماط",
+                    "diagnostics": {
+                        "alternative_specialization": "علم البيانات"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "الأمن السيبراني: فحص نظام من منظور دفاعي",
+                    "diagnostics": {
+                        "alternative_specialization": "الأمن السيبراني"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "هندسة البرمجيات: تصميم مكونات تطبيق",
+                    "diagnostics": {
+                        "alternative_specialization": "هندسة البرمجيات"
+                    }
+                },
+                {
+                    "id": "E",
+                    "text": "تطوير الويب: إنشاء ميزة تعمل عبر المتصفح",
+                    "diagnostics": {
+                        "alternative_specialization": "تطوير الويب"
+                    }
+                },
+                {
+                    "id": "F",
+                    "text": "تطوير تطبيقات المحمول",
+                    "diagnostics": {
+                        "alternative_specialization": "تطوير تطبيقات المحمول"
+                    }
+                },
+                {
+                    "id": "G",
+                    "text": "شبكات الحاسوب: إعداد اتصال بين الأجهزة",
+                    "diagnostics": {
+                        "alternative_specialization": "شبكات الحاسوب"
+                    }
+                },
+                {
+                    "id": "H",
+                    "text": "الحوسبة السحابية: نشر خدمة وتشغيلها",
+                    "diagnostics": {
+                        "alternative_specialization": "الحوسبة السحابية"
+                    }
+                },
+                {
+                    "id": "I",
+                    "text": "لست متأكدًا أو لا أريد اختيار مجال الآن",
+                    "diagnostics": {
+                        "alternative_specialization": "غير محدد"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 3,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "alternative_specialization"
+        },
+        {
+            "id": "F02",
+            "stage": "final_review",
+            "text": "ما مدى رغبتك حاليًا في تجربة المجال الذي اخترته أو استكشاف مجال جديد؟",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "متحمس لتجربته",
+                    "diagnostics": {
+                        "alternative_interest": "متحمس"
+                    }
+                },
+                {
+                    "id": "B",
+                    "text": "مهتم، لكنني أحتاج إلى معلومات أكثر",
+                    "diagnostics": {
+                        "alternative_interest": "مهتم"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "فضولي، لكنني غير متأكد من ملاءمته",
+                    "diagnostics": {
+                        "alternative_interest": "غير متأكد"
+                    }
+                },
+                {
+                    "id": "D",
+                    "text": "لا أرغب في تجربته حاليًا",
+                    "diagnostics": {
+                        "alternative_interest": "غير مهتم حاليًا"
+                    }
+                }
+            ],
+            "selection": {
+                "priority": 2,
+                "eligible_paths": [
+                    "software",
+                    "data",
+                    "infrastructure",
+                    "security",
+                    "design"
+                ]
+            },
+            "diagnostic_type": "alternative_interest"
         }
     ]
 }
