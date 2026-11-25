@@ -239,6 +239,71 @@ def test_early_stopping_does_not_count_one_diagnostic_twice(
     ) is False
 
 
+def test_selector_continues_after_evidence_is_sufficient(
+    questions_data,
+    knowledge_base,
+    profile
+):
+    exploration_questions = [
+        question for question in questions_data["questions"]
+        if question["stage"] == "exploration"
+    ][:6]
+    deepening_questions = [
+        question for question in questions_data["questions"]
+        if question["stage"] == "deepening"
+    ][:8]
+    validation_questions = [
+        question for question in questions_data["questions"]
+        if question["id"] in {"V01", "V02"}
+    ]
+
+    profile["responses"] = [
+        {
+            "question_id": question["id"],
+            "stage": question["stage"],
+            "selected_option": question["options"][0]["id"]
+        }
+        for question in exploration_questions + deepening_questions
+    ]
+
+    for question in validation_questions:
+        process_answer(profile, question, "A")
+
+    profile["evidence"] = {
+        "web_technologies": {
+            "total_strength": 3,
+            "count": 1
+        },
+        "programming": {
+            "total_strength": 2,
+            "count": 1
+        },
+        "application_development": {
+            "total_strength": 2,
+            "count": 1
+        }
+    }
+
+    assert has_sufficient_evidence(
+        profile,
+        knowledge_base,
+        minimum_questions=15,
+        minimum_diagnostics=2
+    ) is True
+
+    next_question = select_next_question(
+        questions_data,
+        profile,
+        knowledge_base
+    )
+
+    assert next_question is not None
+    assert next_question["id"] not in {
+        response["question_id"]
+        for response in profile["responses"]
+    }
+
+
 def test_path_scores_are_returned(
     knowledge_base,
     profile

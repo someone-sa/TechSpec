@@ -583,15 +583,14 @@ def has_sufficient_evidence(
     minimum_diagnostics=2
 ):
     """
-    Determine whether early stopping is justified.
+    Check whether the profile meets the evidence prerequisites.
 
-    Early stopping requires:
+    The predicate requires:
     1. At least minimum_questions answers.
     2. At least minimum_diagnostics diagnostic answers.
     3. At least one matched knowledge-base rule.
 
-    If the knowledge base is not supplied, early stopping is
-    disabled because rule satisfaction cannot be verified.
+    This predicate does not end the questionnaire.
     """
 
     if knowledge_base is None:
@@ -611,9 +610,7 @@ def has_sufficient_evidence(
     if diagnostic_answers < minimum_diagnostics:
         return False
 
-    # Use the same inference implementation used by the application.
-    # This guarantees that stopping and final inference use
-    # the same rule-evaluation logic.
+    # Reuse the final inference implementation to evaluate the rules.
     from inference_engine import run_inference
 
     inference_result = run_inference(
@@ -711,7 +708,6 @@ def select_next_question(
 
     settings = questions_data["settings"]
 
-    minimum = settings["minimum_questions"]
     maximum = settings["maximum_questions"]
 
     total_answers = len(
@@ -720,16 +716,6 @@ def select_next_question(
 
     # Maximum question limit.
     if total_answers >= maximum:
-        return None
-
-    # Early stopping is allowed only when the inference engine
-    # confirms at least one rule.
-    if has_sufficient_evidence(
-        student_profile,
-        knowledge_base,
-        minimum_questions=minimum,
-        minimum_diagnostics=2
-    ):
         return None
 
     answered_ids = get_answered_ids(
