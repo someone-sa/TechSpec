@@ -135,6 +135,20 @@ def test_diagnostic_counter_ignores_empty_values():
     assert _count_diagnostic_values(diagnostics) == 1
 
 
+def test_diagnostic_counter_ignores_question_id_metadata():
+
+    diagnostics = {
+        "experience": [
+            {
+                "question_id": "V01",
+                "value": "low"
+            }
+        ]
+    }
+
+    assert _count_diagnostic_values(diagnostics) == 1
+
+
 def test_early_stopping_requires_minimum_answers(
     knowledge_base,
     profile
@@ -180,6 +194,48 @@ def test_early_stopping_requires_matched_rule(
         profile,
         knowledge_base,
         minimum_questions=15
+    ) is False
+
+
+def test_early_stopping_does_not_count_one_diagnostic_twice(
+    questions_data,
+    knowledge_base,
+    profile
+):
+    profile["responses"] = [
+        {"question_id": f"Q{i}", "stage": "deepening"}
+        for i in range(14)
+    ]
+
+    diagnostic_question = next(
+        question
+        for question in questions_data["questions"]
+        if question["id"] == "V07"
+    )
+    process_answer(profile, diagnostic_question, "A")
+
+    profile["evidence"] = {
+        "web_technologies": {
+            "total_strength": 3,
+            "count": 1
+        },
+        "programming": {
+            "total_strength": 2,
+            "count": 1
+        },
+        "application_development": {
+            "total_strength": 2,
+            "count": 1
+        }
+    }
+
+    assert len(profile["responses"]) == 15
+    assert len(profile["diagnostics"]["aversion_area"]) == 1
+    assert has_sufficient_evidence(
+        profile,
+        knowledge_base,
+        minimum_questions=15,
+        minimum_diagnostics=2
     ) is False
 
 

@@ -554,12 +554,14 @@ def _count_diagnostic_values(value):
         {"openness": "high"} -> 1
         {"openness": "high", "experience": "low"} -> 2
         {"group": {"openness": "high"}} -> 1
+        {"experience": [{"question_id": "V01", "value": "low"}]} -> 1
     """
 
     if isinstance(value, dict):
         return sum(
             _count_diagnostic_values(item)
-            for item in value.values()
+            for key, item in value.items()
+            if key != "question_id"
         )
 
     if isinstance(value, (list, tuple, set)):
