@@ -79,6 +79,17 @@ TEST_CASES = {
     }
 }
 
+RULE_SPECIALIZATIONS = {
+    "R1": "AI", "R2": "AI", "R3": "AI",
+    "R4": "DS", "R5": "DS", "R6": "DS",
+    "R7": "CY", "R8": "CY", "R9": "CY",
+    "R10": "SE", "R11": "SE", "R12": "SE",
+    "R13": "WD", "R14": "WD", "R15": "WD",
+    "R16": "MD", "R17": "MD", "R18": "MD",
+    "R19": "NW", "R20": "NW", "R21": "NW",
+    "R22": "CL", "R23": "CL", "R24": "CL",
+}
+
 
 @pytest.fixture
 def knowledge_base():
@@ -114,3 +125,71 @@ def test_specialization_rule_coverage(
         f"Expected only {target}, "
         f"but got {recommended}"
     )
+
+
+@pytest.mark.parametrize(
+    "rule_id,specialization",
+    RULE_SPECIALIZATIONS.items(),
+    ids=RULE_SPECIALIZATIONS.keys()
+)
+def test_each_rule_matches_its_expected_specialization(
+    rule_id,
+    specialization,
+    knowledge_base
+):
+    rule = next(
+        rule
+        for rule in knowledge_base["rules"]
+        if rule["id"] == rule_id
+    )
+    profile = create_test_profile({
+        condition["property"]: 3
+        for condition in rule["conditions"]
+    })
+
+    result = run_inference(profile, knowledge_base)
+    matched_rule = next(
+        matched
+        for matched in result["matched_rules"]
+        if matched["id"] == rule_id
+    )
+
+    assert rule["specialization"] == specialization
+    assert matched_rule["specialization"] == specialization
+    assert specialization in result["recommended_specializations"]
+
+
+@pytest.mark.parametrize(
+    "rule_id",
+    RULE_SPECIALIZATIONS.keys(),
+    ids=RULE_SPECIALIZATIONS.keys()
+)
+def test_each_rule_fails_when_any_condition_is_missing(
+    rule_id,
+    knowledge_base
+):
+    rule = next(
+        rule
+        for rule in knowledge_base["rules"]
+        if rule["id"] == rule_id
+    )
+
+    for missing_condition in rule["conditions"]:
+        profile = create_test_profile({
+            condition["property"]: 3
+            for condition in rule["conditions"]
+            if condition["property"] != missing_condition["property"]
+        })
+
+        matched_rule_ids = {
+            matched["id"]
+            for matched in run_inference(
+                profile,
+                knowledge_base
+            )["matched_rules"]
+        }
+
+        assert rule_id not in matched_rule_ids, (
+            f"{rule_id} matched without "
+            f"{missing_condition['property']}"
+        )
