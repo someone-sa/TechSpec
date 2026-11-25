@@ -72,6 +72,14 @@ def initialize_session():
     if "completed" not in st.session_state:
         st.session_state.completed = False
 
+    # Preserve an existing session if the app is refreshed mid-questionnaire.
+    if "started" not in st.session_state:
+        st.session_state.started = (
+            st.session_state.completed
+            or st.session_state.current_question_id is not None
+            or bool(st.session_state.student_profile.get("responses", []))
+        )
+
 
 def reset_questionnaire():
 
@@ -81,6 +89,7 @@ def reset_questionnaire():
 
     st.session_state.current_question_id = None
     st.session_state.completed = False
+    st.session_state.started = False
 
     st.rerun()
 
@@ -191,22 +200,125 @@ def calculate_results():
 
 
 # --------------------------------------------------
-# 6. Header
+# 6. Landing Page & Header
 # --------------------------------------------------
 
-st.title("🎓 TechSpec")
+def show_landing_page():
+    """Render the editorial-style introduction before the assessment."""
 
-st.subheader("Technical Specialization Expert System")
+    st.caption("TECHSPEC  /  TECHNICAL SPECIALIZATION ADVISOR")
 
-st.markdown(
-    """
-    يساعدك TechSpec على استكشاف ميولك التقنية
-    وتحديد التخصصات الأقرب إلى اهتماماتك من خلال
-    استبيان تكيفي يتغير بناءً على إجاباتك.
-    """
-)
+    with st.container(border=True):
+        hero_text, hero_guide = st.columns([1.55, 0.85], gap="large")
 
-st.divider()
+        with hero_text:
+            st.badge(
+                "نظام خبير قائم على القواعد",
+                color="green",
+                icon=":material/psychology:"
+            )
+
+            st.title("اكتشف المسار التقني الذي يشبه طريقة تفكيرك")
+
+            st.markdown(
+                """
+                ليس عليك اختيار تخصصك بالتخمين.
+                يطرح عليك **TechSpec** أسئلة تكيفية لفهم اهتماماتك
+                وطريقة تعاملك مع المشكلات التقنية، ثم يحلل الأدلة
+                لترتيب التخصصات الأقرب إليك.
+                """
+            )
+
+            st.write("")
+
+            if st.button(
+                "ابدأ التقييم",
+                type="primary",
+                icon=":material/arrow_forward:",
+                width="stretch",
+                key="start_assessment"
+            ):
+                st.session_state.started = True
+                initialize_current_question()
+                st.rerun()
+
+            st.caption(
+                "تجربة إرشادية تساعدك على استكشاف ميولك، "
+                "وليست حكمًا نهائيًا على قدراتك."
+            )
+
+        with hero_guide:
+            st.markdown("#### من الإجابة إلى التوصية")
+            st.caption("ثلاث خطوات تشكل رحلة التقييم")
+
+            with st.container(border=True):
+                st.markdown("**01 — استكشف**")
+                st.caption(
+                    "أجب عن أسئلة عامة تكشف اهتماماتك الأولية."
+                )
+
+            with st.container(border=True):
+                st.markdown("**02 — تعمّق**")
+                st.caption(
+                    "تتغير الأسئلة تدريجيًا وفق الأدلة التي تقدمها."
+                )
+
+            with st.container(border=True):
+                st.markdown("**03 — افهم النتيجة**")
+                st.caption(
+                    "اطّلع على ترتيب التخصصات والعوامل التي أثرت في الترشيح."
+                )
+
+    st.write("")
+
+    st.markdown("#### ما الذي يميز تجربة TechSpec؟")
+
+    feature_columns = st.columns(3, gap="medium")
+
+    features = [
+        (
+            ":material/route:",
+            "أسئلة تكيفية",
+            "اختيار السؤال التالي يعتمد على إجاباتك والأدلة المتاحة."
+        ),
+        (
+            ":material/rule:",
+            "استدلال قائم على القواعد",
+            "يقارن محرك الاستدلال الأدلة بالشروط المعرفة لكل تخصص."
+        ),
+        (
+            ":material/insights:",
+            "تفسير واضح",
+            "يعرض التقييم ترتيب التخصصات والعوامل الإيجابية والسلبية."
+        ),
+    ]
+
+    for column, (icon, title, description) in zip(feature_columns, features):
+        with column:
+            with st.container(border=True):
+                st.markdown(f"### {icon}")
+                st.markdown(f"**{title}**")
+                st.caption(description)
+
+    st.write("")
+
+    st.caption(
+        "8 تخصصات تقنية  ·  تقييم تكيفي  ·  نتائج قابلة للتفسير"
+    )
+
+
+def show_compact_header():
+    """Keep a quiet brand marker on the questionnaire and results screens."""
+
+    brand_column, context_column = st.columns([1, 3])
+
+    with brand_column:
+        st.markdown("**TechSpec**")
+
+    with context_column:
+        st.caption("مستشار التخصصات التقنية")
+
+
 
 
 # --------------------------------------------------
@@ -304,7 +416,7 @@ def show_questionnaire():
         submitted = st.form_submit_button(
             "تأكيد الإجابة والانتقال للسؤال التالي",
             type="primary",
-            use_container_width=True
+            width="stretch"
         )
 
         if submitted:
@@ -681,7 +793,7 @@ def show_results():
     if st.button(
         "إعادة الاختبار",
         type="primary",
-        use_container_width=True
+        width="stretch"
     ):
 
         reset_questionnaire()
@@ -691,8 +803,13 @@ def show_results():
 # 9. Main Application
 # --------------------------------------------------
 
-if st.session_state.completed:
+if not st.session_state.started and not st.session_state.completed:
 
+    show_landing_page()
+
+elif st.session_state.completed:
+
+    show_compact_header()
     show_results()
 
     profile = st.session_state.student_profile
@@ -737,6 +854,7 @@ if st.session_state.completed:
 
 else:
 
+    show_compact_header()
     show_questionnaire()
 
 
